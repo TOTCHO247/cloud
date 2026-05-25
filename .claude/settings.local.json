@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process *)",
+      "PowerShell(Stop-Process *)",
+      "PowerShell(Start-Sleep -Seconds 5; Invoke-WebRequest -Uri \"http://localhost:3000/kanban\" -UseBasicParsing -TimeoutSec 10 | Select-Object -ExpandProperty StatusCode)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/crm\" -UseBasicParsing -TimeoutSec 10 | Select-Object -ExpandProperty StatusCode)",
+      "PowerShell(New-Item *)",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\МАГА В ТЕМЕ\\\\Desktop\\\\cloud\"; Start-Process powershell -ArgumentList \"-NoExit\", \"-Command\", \"npm run dev\" -WindowStyle Normal)",
+      "PowerShell(head *)",
+      "Read(//mnt/c/Users/МАГА В ТЕМЕ/Desktop/**)",
+      "Bash(npx tsc *)",
+      "PowerShell(Start-Process powershell -ArgumentList \"-NoExit\", \"-Command\", \"Push-Location 'C:\\\\Users\\\\МАГА В ТЕМЕ\\\\Desktop\\\\cloud'; npm run dev\" -WindowStyle Normal)",
+      "PowerShell(Get-ChildItem \"D:\\\\obsidian\\\\Serv\\\\Serv\" -Recurse -Depth 5 -ErrorAction SilentlyContinue | Where-Object { $_.Extension -ne \"\" } | Select-Object FullName, Extension | Select-Object -First 50)",
+      "WebSearch",
+      "Bash(npm run *)",
+      "Bash(node -e \"const http = require\\('http'\\); const req = http.get\\('http://localhost:3000', \\(res\\) => { console.log\\('Status:', res.statusCode\\); res.destroy\\(\\); }\\); req.on\\('error', \\(e\\) => console.error\\('Error:', e.message\\)\\); req.setTimeout\\(3000, \\(\\) => { console.log\\('Timeout'\\); req.destroy\\(\\); }\\);\")",
+      "Bash(node -e \"const http = require\\('http'\\); const req = http.get\\('http://localhost:3000/dashboard', \\(res\\) => { console.log\\('Status:', res.statusCode\\); res.destroy\\(\\); }\\); req.on\\('error', \\(e\\) => { console.error\\('Error:', e.message\\); process.exit\\(1\\); }\\); req.setTimeout\\(4000, \\(\\) => { req.destroy\\(\\); }\\);\")",
+      "Bash(netstat -tlnp)",
+      "Bash(echo \"Dev server started in background, PID: $!\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/)",
+      "Bash(cmd /c \"cd \\\\\"C:\\\\Users\\\\МАГА В ТЕМЕ\\\\Desktop\\\\cloud\\\\\" && npx tsc --noEmit --skipLibCheck 2>&1\")"
+    ]
+  }
+}

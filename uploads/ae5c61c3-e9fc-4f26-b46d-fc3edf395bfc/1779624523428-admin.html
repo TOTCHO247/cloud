@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Админ-панель — Рандеву</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="js/data-store.js" defer></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sidebar:#1C1008;--sidebar2:#2A1810;--accent:#C8602A;--accent2:#A34E20;
+  --bg:#F4F0EC;--card:#fff;--text:#1A1A1A;--muted:#7A7A7A;--border:#E8E2DC;
+  --green:#22C55E;--red:#EF4444;--yellow:#F59E0B;--blue:#3B82F6;
+  --radius:12px;--shadow:0 2px 16px rgba(0,0,0,0.07);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:14px}
+
+/* ── SIDEBAR ── */
+.sidebar{width:240px;background:var(--sidebar);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;transition:transform .3s ease}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sb-logo-icon{width:36px;height:36px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sb-logo-text{color:#fff;font-size:15px;font-weight:700;line-height:1.2}
+.sb-logo-sub{color:rgba(255,255,255,0.4);font-size:10px;font-weight:400}
+.sb-section{padding:12px 10px 4px;color:rgba(255,255,255,0.25);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:1px 6px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,0.6);transition:all .18s;font-size:13px;font-weight:500;user-select:none}
+.sb-item:hover{background:rgba(255,255,255,0.07);color:#fff}
+.sb-item.active{background:var(--accent);color:#fff}
+.sb-item .icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px}
+.sb-badge.green{background:var(--green)}
+.sb-bottom{margin-top:auto;padding:12px 10px;border-top:1px solid rgba(255,255,255,0.07)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,0.05)}
+.sb-avatar{width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0}
+.sb-user-name{color:#fff;font-size:12px;font-weight:600}
+.sb-user-role{color:rgba(255,255,255,0.4);font-size:10px}
+
+/* ── MAIN ── */
+.main{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:18px;font-weight:700;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.tb-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .18s}
+.tb-btn:hover{background:var(--accent2)}
+.tb-btn.outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.tb-btn.outline:hover{background:var(--accent);color:#fff}
+.tb-btn-sm{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:13px;cursor:pointer;transition:background .18s}
+.tb-btn-sm:hover{background:var(--accent2)}
+.drag-handle{color:var(--muted);cursor:grab;user-select:none;font-size:14px}
+#visibilityTableBody tr{transition:opacity .15s,background .15s;cursor:default}
+#visibilityTableBody tr.dragging{opacity:.35}
+#visibilityTableBody tr.drag-over{background:rgba(200,96,42,.1);outline:2px dashed var(--accent)}
+.tb-notif{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:17px;background:var(--card);transition:background .2s,opacity .2s;outline:none;padding:0;line-height:1;color:inherit;-webkit-appearance:none;appearance:none;box-sizing:border-box;flex-shrink:0}
+.tb-notif:hover{background:var(--hover)}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--card)}
+/* ── Toast notifications ── */
+#toast-container{position:fixed;top:76px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.admin-toast{display:flex;align-items:flex-start;gap:12px;background:var(--card);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.18);padding:14px 16px;min-width:280px;max-width:340px;pointer-events:all;border-left:4px solid var(--accent);transform:translateX(120%);opacity:0;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.admin-toast.toast-show{transform:translateX(0);opacity:1}
+.admin-toast-order{border-left-color:var(--accent)}
+.admin-toast-booking{border-left-color:var(--green)}
+.toast-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.toast-body{flex:1;min-width:0}
+.toast-title{font-weight:700;font-size:13px;color:var(--text);margin-bottom:3px}
+.toast-msg{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:14px;padding:0;flex-shrink:0;line-height:1;transition:color .15s}
+.toast-close:hover{color:var(--text)}
+.page{display:none;padding:24px 28px;flex:1}
+.page.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
+.card-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-header h3{font-size:15px;font-weight:700}
+.card-body{padding:20px}
+
+/* ── STATS GRID ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden}
+.stat-card::after{content:attr(data-icon);position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:40px;opacity:0.08}
+.sc-label{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.sc-value{font-size:30px;font-weight:800;color:var(--text);line-height:1}
+.sc-delta{font-size:12px;margin-top:6px;font-weight:600}
+.sc-delta.up{color:var(--green)}.sc-delta.down{color:var(--red)}
+
+/* ── GRID HELPERS ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flex{display:flex;gap:12px;align-items:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}.mb8{margin-bottom:8px}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:#F8F5F2;padding:10px 14px;text-align:left;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FDFAF8}
+.td-actions{display:flex;gap:6px;justify-content:flex-end}
+.act-btn{border:none;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .18s}
+.act-btn:hover{opacity:.8}
+.act-edit{background:rgba(59,130,246,.1);color:var(--blue)}
+.act-del{background:rgba(239,68,68,.1);color:var(--red)}
+.act-view{background:rgba(34,197,94,.1);color:var(--green)}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700}
+.badge-green{background:rgba(34,197,94,.12);color:#15803D}
+.badge-red{background:rgba(239,68,68,.12);color:#B91C1C}
+.badge-yellow{background:rgba(245,158,11,.12);color:#B45309}
+.badge-blue{background:rgba(59,130,246,.12);color:#1D4ED8}
+.badge-gray{background:rgba(0,0,0,.07);color:var(--muted)}
+
+/* ── FORM ── */
+.form-group{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],select,textarea{
+  width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-family:'Inter',sans-serif;font-size:13px;color:var(--text);background:#fff;outline:none;transition:border-color .18s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;gap:14px}
+.form-row.col2{grid-template-columns:1fr 1fr}
+.form-row.col3{grid-template-columns:1fr 1fr 1fr}
+
+/* ── TOGGLE ── */
+.toggle{position:relative;display:inline-block;width:40px;height:22px}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#CBD5E1;border-radius:100px;cursor:pointer;transition:.25s}
+.toggle-slider::before{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.25s}
+.toggle input:checked+.toggle-slider{background:var(--accent)}
+.toggle input:checked+.toggle-slider::before{transform:translateX(18px)}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.2)}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-size:16px;font-weight:700}
+.modal-close{border:none;background:none;font-size:20px;cursor:pointer;color:var(--muted);width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--bg);color:var(--text)}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* ── SEARCH BAR ── */
+.search-bar{position:relative}
+.search-bar input{padding-left:34px;background:var(--bg)}
+.search-bar::before{content:'🔍';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px}
+
+/* ── MINI CHART ── */
+.chart-bars{display:flex;align-items:flex-end;gap:4px;height:60px}
+.bar{flex:1;background:var(--accent);border-radius:4px 4px 0 0;opacity:.7;transition:opacity .2s;min-width:8px}
+.bar:hover{opacity:1}
+
+/* ── SEO PREVIEW ── */
+.seo-preview{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:16px}
+.seo-url{font-size:12px;color:#1A0DAB;margin-bottom:3px}
+.seo-title{font-size:17px;color:#1A0DAB;margin-bottom:4px;font-weight:400}
+.seo-desc{font-size:13px;color:#4D5156;line-height:1.5}
+.char-counter{font-size:11px;color:var(--muted);text-align:right;margin-top:4px}
+.char-counter.warn{color:var(--yellow)}
+.char-counter.bad{color:var(--red)}
+
+/* ── QUICK ACTIONS ── */
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.qa-btn{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:all .2s}
+.qa-btn:hover{border-color:var(--accent);background:#FFF8F5}
+.qa-icon{font-size:24px;margin-bottom:8px}
+.qa-label{font-size:12px;font-weight:600;color:var(--text)}
+
+/* ── ACTIVITY FEED ── */
+.feed-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.feed-item:last-child{border-bottom:none}
+.feed-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.feed-text{font-size:13px;color:var(--text);line-height:1.5}
+.feed-time{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── STATUS TAG ── */
+.status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px}
+.s-new{background:rgba(59,130,246,.12);color:var(--blue)}
+.s-progress{background:rgba(245,158,11,.12);color:#B45309}
+.s-done{background:rgba(34,197,94,.12);color:#15803D}
+.s-cancel{background:rgba(239,68,68,.12);color:#B91C1C}
+
+/* ── STARS ── */
+.stars{color:#F4A96A}
+
+/* ── PAGE HEADER ── */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.page-header h2{font-size:20px;font-weight:800}
+.page-header p{font-size:13px;color:var(--muted);margin-top:2px}
+.filter-row{display:flex;gap:10px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+.filter-btn{border:1.5px solid var(--border);background:var(--card);border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:#FFF8F5}
+
+/* ── HAMBURGER ── */
+.hamburger-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;margin-right:8px}
+.hamburger-btn span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+.sidebar-overlay.open{display:block}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .qa-grid{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-240px);transition:transform .3s ease;z-index:200}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .hamburger-btn{display:flex}
+  .topbar{padding:0 16px;gap:8px}
+  .topbar-title{font-size:15px}
+  .topbar-right{gap:8px}
+  .topbar-right .tb-btn.outline{display:none}
+  .page{padding:16px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .qa-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .modal{width:calc(100vw - 32px);margin:16px}
+  .form-row.col2,.form-row.col3{grid-template-columns:1fr}
+  .page-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .page-header>button,.page-header>.tb-btn{width:100%}
+  .filter-row{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .card-header{flex-direction:column;align-items:flex-start;gap:10px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  th,td{white-space:nowrap}
+  .sc-value{font-size:22px}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .qa-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar-title{font-size:13px}
+  body{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon">🍽️</div>
+    <div>
+      <div class="sb-logo-text">Рандеву</div>
+      <div class="sb-logo-sub">Админ-панель</div>
+    </div>
+  </div>
+
+  <div class="sb-section">Главное</div>
+  <div class="sb-item active" onclick="showPage('dashboard',this)"><span class="icon">📊</span> Дашборд</div>
+  <div class="sb-item" onclick="showPage('orders',this)"><span class="icon">🛵</span> Заказы <span class="sb-badge" id="badge-orders-count">5</span></div>
+  <div class="sb-item" onclick="showPage('bookings',this)"><span class="icon">📅</span> Бронирования <span class="sb-badge green" id="badge-bookings-count">3</span></div>
+
+  <div class="sb-section">Контент</div>
+  <div class="sb-item" onclick="showPage('menu',this)"><span class="icon">🍽️</span> Меню и блюда</div>
+  <div class="sb-item" onclick="showPage('content',this)"><span class="icon">🖼️</span> Блоки страницы</div>
+  <div class="sb-item" onclick="showPage('reviews',this)"><span class="icon">⭐</span> Отзывы</div>
+  <div class="sb-item" onclick="showPage('faq',this)"><span class="icon">❓</span> FAQ</div>
+  <div class="sb-item" onclick="showPage('promos',this)"><span class="icon">🎁</span> Акции</div>
+  <div class="sb-item" onclick="showPage('blog',this)"><span class="icon">📰</span> Блог</div>
+
+  <div class="sb-section">Инструменты</div>
+  <div class="sb-item" onclick="showPage('seo',this)"><span class="icon">🔍</span> SEO</div>
+  <div class="sb-item" onclick="showPage('analytics',this)"><span class="icon">📈</span> Аналитика</div>
+  <div class="sb-item" onclick="showPage('media',this)"><span class="icon">🖼️</span> Медиа</div>
+
+  <div class="sb-section">Система</div>
+  <div class="sb-item" onclick="showPage('users',this)"><span class="icon">👥</span> Пользователи</div>
+  <div class="sb-item" onclick="showPage('settings',this)"><span class="icon">⚙️</span> Настройки</div>
+
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">А</div>
+      <div><div class="sb-user-name">Администратор</div><div class="sb-user-role">Полный доступ</div></div>
+    </div>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:4px">
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title" id="pageTitle">Дашборд</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn outline" id="syncNowBtn" onclick="syncNow()" title="Обновить данные">🔄</button>
+      <a href="index.html" target="_blank" class="tb-btn outline" style="text-decoration:none">🌐 Сайт</a>
+      <button class="tb-notif" id="soundToggleBtn" onclick="toggleSound()" title="Включить/выключить звук уведомлений">🔔<div class="notif-dot" id="notif-dot"></div></button>
+    </div>
+  </div>
+
+  <!-- ══════════════ DASHBOARD ══════════════ -->
+  <div class="page active" id="page-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card" data-icon="🛵"><div class="sc-label">Заказов сегодня</div><div class="sc-value" id="stat-orders-today">18</div><div class="sc-delta up" id="stat-orders-delta">↑ +3 к вчера</div></div>
+      <div class="stat-card" data-icon="💰"><div class="sc-label">Выручка сегодня</div><div class="sc-value" id="stat-revenue-today">14 200 ₽</div><div class="sc-delta up" id="stat-revenue-delta">↑ +12%</div></div>
+      <div class="stat-card" data-icon="📅"><div class="sc-label">Броней сегодня</div><div class="sc-value" id="stat-bookings-today">7</div><div class="sc-delta up" id="stat-bookings-delta">↑ +2</div></div>
+      <div class="stat-card" data-icon="⭐"><div class="sc-label">Рейтинг</div><div class="sc-value" id="stat-rating">4.8</div><div class="sc-delta up" id="stat-rating-delta">↑ 500+ отзывов</div></div>
+    </div>
+
+    <div class="qa-grid mb20">
+      <div class="qa-btn" onclick="showPage('menu',document.querySelector('[onclick*=menu]'))"><div class="qa-icon">➕</div><div class="qa-label">Добавить блюдо</div></div>
+      <div class="qa-btn" onclick="showPage('promos',document.querySelector('[onclick*=promos]'))"><div class="qa-icon">🎁</div><div class="qa-label">Создать акцию</div></div>
+      <div class="qa-btn" onclick="showPage('reviews',document.querySelector('[onclick*=reviews]'))"><div class="qa-icon">⭐</div><div class="qa-label">Модерация отзывов</div></div>
+      <div class="qa-btn" onclick="showPage('seo',document.querySelector('[onclick*=seo]'))"><div class="qa-icon">🔍</div><div class="qa-label">Настройки SEO</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><h3>Последние заказы</h3><button class="tb-btn" onclick="showPage('orders',document.querySelector('[onclick*=orders]'))">Все заказы</button></div>
+        <div class="card-body" style="padding:0">
+          <table>
+            <thead><tr><th>#</th><th>Клиент</th><th>Сумма</th><th>Статус</th></tr></thead>
+            <tbody id="dashboardOrdersTableBody">
+              <tr><td>#1042</td><td>Марина К.</td><td><b>850 ₽</b></td><td><span class="status s-new">Новый</span></td></tr>
+              <tr><td>#1041</td><td>Азиз М.</td><td><b>1 240 ₽</b></td><td><span class="status s-progress">В пути</span></td></tr>
+              <tr><td>#1040</td><td>Руслан Д.</td><td><b>490 ₽</b></td><td><span class="status s-done">Доставлен</span></td></tr>
+              <tr><td>#1039</td><td>Светлана Р.</td><td><b>2 100 ₽</b></td><td><span class="status s-done">Доставлен</span></td></tr>
+              <tr><td>#1038</td><td>Камал И.</td><td><b>680 ₽</b></td><td><span class="status s-cancel">Отменён</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Активность за 7 дней</h3></div>
+        <div class="card-body">
+          <div style="margin-bottom:16px">
+            <div class="flex-between mb8"><span style="font-size:12px;color:var(--muted)">Заказы</span><span style="font-size:12px;font-weight:700">Пн–Вс</span></div>
+            <div class="chart-bars">
+              <div class="bar" style="height:45%" title="Пн: 9"></div>
+              <div class="bar" style="height:60%" title="Вт: 12"></div>
+              <div class="bar" style="height:80%" title="Ср: 16"></div>
+              <div class="bar" style="height:55%" title="Чт: 11"></div>
+              <div class="bar" style="height:90%" title="Пт: 18"></div>
+              <div class="bar" style="height:100%" title="Сб: 22"></div>
+              <div class="bar" style="height:75%" title="Вс: 15"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px">
+              <span style="font-size:10px;color:var(--muted)">Пн</span><span style="font-size:10px;color:var(--muted)">Вт</span><span style="font-size:10px;color:var(--muted)">Ср</span><span style="font-size:10px;color:var(--muted)">Чт</span><span style="font-size:10px;color:var(--muted)">Пт</span><span style="font-size:10px;color:var(--muted)">Сб</span><span style="font-size:10px;color:var(--muted)">Вс</span>
+            </div>
+          </div>
+          <div id="activityFeed">
+            <div class="feed-item"><div class="feed-dot" style="background:var(--blue)"></div><div><div class="feed-text">Новый заказ #1042 — Марина К., 850 ₽</div><div class="feed-time">2 мин назад</div></div></div>
+            <div class="feed-item"><div class="feed-dot" style="background:var(--green)"></div><div><div class="feed-text">Бронь подтверждена — стол на 4 чел., 19:00</div><div class="feed-time">15 мин назад</div></div></div>
+            <div class="feed-item"><div class="feed-dot" style="background:var(--yellow)"></div><div><div class="feed-text">Новый отзыв — ожидает модерации</div><div class="feed-time">1 час назад</div></div></div>
+            <div class="feed-item"><div class="feed-dot" style="background:var(--accent)"></div><div><div class="feed-text">Блюдо «Пицца Маргарита» — закончилось на складе</div><div class="feed-time">2 часа назад</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MENU ══════════════ -->
+  <div class="page" id="page-menu">
+    <div class="page-header">
+      <div><h2>Меню и блюда</h2><p>Управление категориями и позициями меню</p></div>
+      <button class="tb-btn" onclick="openAddModal('modal-dish')">+ Добавить блюдо</button>
+    </div>
+    <div class="grid2 mb20">
+      <div class="card">
+        <div class="card-header"><h3>Категории</h3><button class="tb-btn" style="font-size:12px;padding:6px 12px" onclick="openAddModal('modal-category')">+ Добавить</button></div>
+        <div class="card-body" style="padding:0">
+          <table>
+            <thead><tr><th>Категория</th><th>Блюд</th><th>Статус</th><th></th></tr></thead>
+            <tbody id="catTable">
+              <tr><td>🍕 Пиццы</td><td>8</td><td><span class="badge badge-green">Активна</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button></td></tr>
+              <tr><td>🍣 Роллы</td><td>12</td><td><span class="badge badge-green">Активна</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button></td></tr>
+              <tr><td>🥩 Шашлыки</td><td>6</td><td><span class="badge badge-green">Активна</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button></td></tr>
+              <tr><td>🍔 Бургеры</td><td>5</td><td><span class="badge badge-green">Активна</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button></td></tr>
+              <tr><td>🍳 Завтраки</td><td>7</td><td><span class="badge badge-green">Активна</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button></td></tr>
+              <tr><td>🍲 Супы</td><td>4</td><td><span class="badge badge-yellow">Скрыта</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Популярные блюда</h3></div>
+        <div class="card-body" style="padding:0">
+          <table>
+            <thead><tr><th>Блюдо</th><th>Заказов</th><th>Выручка</th></tr></thead>
+            <tbody id="popularDishesTableBody">
+              <tr><td>Пицца «4 сыра»</td><td><b>142</b></td><td>59 640 ₽</td></tr>
+              <tr><td>Ролл «Дракон»</td><td><b>118</b></td><td>57 820 ₽</td></tr>
+              <tr><td>Шашлык баранина</td><td><b>96</b></td><td>55 680 ₽</td></tr>
+              <tr><td>Бургер «Смоки»</td><td><b>84</b></td><td>32 760 ₽</td></tr>
+              <tr><td>Завтрак «Большой»</td><td><b>71</b></td><td>20 590 ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Все блюда</h3>
+        <div class="flex" style="gap:10px">
+          <div class="search-bar"><input type="text" id="dish-search-input" placeholder="Поиск блюда..." style="width:220px"/></div>
+          <select id="dish-category-filter" style="width:150px"><option value="">Все категории</option></select>
+        </div>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>Блюдо</th><th>Категория</th><th>Цена</th><th>Вес</th><th>Статус</th><th>Теги</th><th></th></tr></thead>
+          <tbody id="allDishesTableBody">
+            <tr><td><b>Пицца «Четыре сыра»</b></td><td>Пиццы</td><td><b>420 ₽</b></td><td>350 г</td><td><span class="badge badge-green">Активно</span></td><td><span class="badge badge-blue">Хит</span></td><td class="td-actions"><button class="act-btn act-edit" onclick="openModal('modal-dish')">Ред.</button><button class="act-btn act-del">Удал.</button></td></tr>
+            <tr><td><b>Ролл «Дракон»</b></td><td>Роллы</td><td><b>490 ₽</b></td><td>380 г</td><td><span class="badge badge-green">Активно</span></td><td><span class="badge badge-blue">Хит</span></td><td class="td-actions"><button class="act-btn act-edit" onclick="openModal('modal-dish')">Ред.</button><button class="act-btn act-del">Удал.</button></td></tr>
+            <tr><td><b>Шашлык из баранины</b></td><td>Шашлыки</td><td><b>580 ₽</b></td><td>300 г</td><td><span class="badge badge-green">Активно</span></td><td><span class="badge badge-blue">Хит</span></td><td class="td-actions"><button class="act-btn act-edit" onclick="openModal('modal-dish')">Ред.</button><button class="act-btn act-del">Удал.</button></td></tr>
+            <tr><td><b>Бургер «Смоки»</b></td><td>Бургеры</td><td><b>390 ₽</b></td><td>280 г</td><td><span class="badge badge-green">Активно</span></td><td><span class="badge badge-green">Новинка</span></td><td class="td-actions"><button class="act-btn act-edit" onclick="openModal('modal-dish')">Ред.</button><button class="act-btn act-del">Удал.</button></td></tr>
+            <tr><td><b>Завтрак «Большой»</b></td><td>Завтраки</td><td><b>290 ₽</b></td><td>420 г</td><td><span class="badge badge-yellow">Акция</span></td><td><span class="badge badge-yellow">Акция</span></td><td class="td-actions"><button class="act-btn act-edit" onclick="openModal('modal-dish')">Ред.</button><button class="act-btn act-del">Удал.</button></td></tr>
+            <tr><td><b>Чизкейк «Нью-Йорк»</b></td><td>Десерты</td><td><b>280 ₽</b></td><td>180 г</td><td><span class="badge badge-green">Активно</span></td><td><span class="badge badge-green">Новинка</span></td><td class="td-actions"><button class="act-btn act-edit" onclick="openModal('modal-dish')">Ред.</button><button class="act-btn act-del">Удал.</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ ORDERS ══════════════ -->
+  <div class="page" id="page-orders">
+    <div class="page-header"><div><h2>Заказы (доставка)</h2><p>Управление заказами на доставку</p></div><button class="tb-btn" id="btn-orders-export">Экспорт Excel</button></div>
+    <div class="stats-grid mb20" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card" data-icon="🆕"><div class="sc-label">Новые</div><div class="sc-value" style="color:var(--blue)" id="orders-stat-new">5</div></div>
+      <div class="stat-card" data-icon="🚗"><div class="sc-label">В пути</div><div class="sc-value" style="color:var(--yellow)" id="orders-stat-progress">3</div></div>
+      <div class="stat-card" data-icon="✅"><div class="sc-label">Выполнены</div><div class="sc-value" style="color:var(--green)" id="orders-stat-done">142</div></div>
+      <div class="stat-card" data-icon="❌"><div class="sc-label">Отменены</div><div class="sc-value" style="color:var(--red)" id="orders-stat-cancel">8</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="filter-row" style="margin:0" id="orders-filter-row">
+          <button class="filter-btn active" data-status="all">Все</button>
+          <button class="filter-btn" data-status="new">🆕 Новые</button>
+          <button class="filter-btn" data-status="progress">🚗 В пути</button>
+          <button class="filter-btn" data-status="done">✅ Выполнены</button>
+          <button class="filter-btn" data-status="cancel">❌ Отменены</button>
+        </div>
+        <div class="search-bar"><input type="text" id="orders-search-input" placeholder="Поиск по номеру, клиенту..." style="width:240px"/></div>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>#</th><th>Клиент</th><th>Телефон</th><th>Состав</th><th>Сумма</th><th>Оплата</th><th>Статус</th><th>Время</th><th></th></tr></thead>
+          <tbody id="ordersTableBody">
+            <tr><td><b>#1042</b></td><td>Марина К.</td><td>+7 928 123-45-67</td><td>Пицца 4 сыра, Сок</td><td><b>850 ₽</b></td><td>Карта</td><td><span class="status s-new">Новый</span></td><td>14:32</td><td class="td-actions"><button class="act-btn act-view">В работу</button><button class="act-btn act-edit">Детали</button></td></tr>
+            <tr><td><b>#1041</b></td><td>Азиз М.</td><td>+7 928 987-65-43</td><td>Ролл Дракон × 2</td><td><b>1 240 ₽</b></td><td>Нал.</td><td><span class="status s-progress">В пути</span></td><td>14:10</td><td class="td-actions"><button class="act-btn act-view">Доставлен</button><button class="act-btn act-edit">Детали</button></td></tr>
+            <tr><td><b>#1040</b></td><td>Руслан Д.</td><td>+7 964 111-22-33</td><td>Шашлык баранина</td><td><b>490 ₽</b></td><td>Карта</td><td><span class="status s-done">Доставлен</span></td><td>13:45</td><td class="td-actions"><button class="act-btn act-edit">Детали</button></td></tr>
+            <tr><td><b>#1039</b></td><td>Светлана Р.</td><td>+7 988 555-44-33</td><td>Бургер × 2, Завтрак</td><td><b>2 100 ₽</b></td><td>СБП</td><td><span class="status s-done">Доставлен</span></td><td>12:20</td><td class="td-actions"><button class="act-btn act-edit">Детали</button></td></tr>
+            <tr><td><b>#1038</b></td><td>Камал И.</td><td>+7 928 777-88-99</td><td>Пицца Маргарита</td><td><b>680 ₽</b></td><td>Нал.</td><td><span class="status s-cancel">Отменён</span></td><td>11:55</td><td class="td-actions"><button class="act-btn act-edit">Детали</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ BOOKINGS ══════════════ -->
+  <div class="page" id="page-bookings">
+    <div class="page-header"><div><h2>Бронирования</h2><p>Управление столами и заявками</p></div><button class="tb-btn" onclick="openAddModal('modal-booking')">+ Добавить бронь</button></div>
+    <div class="stats-grid mb20" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card" data-icon="📅"><div class="sc-label">Сегодня броней</div><div class="sc-value" id="bookings-stat-today">0</div></div>
+      <div class="stat-card" data-icon="👥"><div class="sc-label">Ожидают подтв.</div><div class="sc-value" style="color:var(--yellow)" id="bookings-stat-pending">0</div></div>
+      <div class="stat-card" data-icon="🪑"><div class="sc-label">Свободных столов</div><div class="sc-value" style="color:var(--green)" id="bookings-stat-free">10</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3 id="bookings-title">Все бронирования</h3>
+        <div class="flex" style="flex-wrap:wrap;gap:8px"><input type="date" id="bookings-date-filter" style="width:160px"/><select id="bookings-status-filter" style="width:140px"><option value="">Все статусы</option><option value="pending">Ожидают</option><option value="confirmed">Подтверждены</option><option value="cancelled">Отменены</option></select><button class="filter-btn" onclick="document.getElementById('bookings-date-filter').value='';document.getElementById('bookings-status-filter').value='';renderBookings()">Сбросить фильтр</button></div>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>#</th><th>Имя</th><th>Телефон</th><th>Дата</th><th>Время</th><th>Гостей</th><th>Комментарий</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="bookingsTableBody">
+            <tr><td><b>B-201</b></td><td>Айгуль Н.</td><td>+7 928 100-20-30</td><td>22.05</td><td><b>18:00</b></td><td>4</td><td>День рождения</td><td><span class="status s-done">Подтверждена</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button><button class="act-btn act-del">Отмена</button></td></tr>
+            <tr><td><b>B-202</b></td><td>Магомед Г.</td><td>+7 964 200-30-40</td><td>22.05</td><td><b>19:00</b></td><td>6</td><td>—</td><td><span class="status s-new">Ожидает</span></td><td class="td-actions"><button class="act-btn act-view">Подтв.</button><button class="act-btn act-del">Отмена</button></td></tr>
+            <tr><td><b>B-203</b></td><td>Зарема Х.</td><td>+7 988 300-40-50</td><td>22.05</td><td><b>19:30</b></td><td>2</td><td>Свидание, цветы</td><td><span class="status s-new">Ожидает</span></td><td class="td-actions"><button class="act-btn act-view">Подтв.</button><button class="act-btn act-del">Отмена</button></td></tr>
+            <tr><td><b>B-204</b></td><td>Рустам К.</td><td>+7 928 400-50-60</td><td>22.05</td><td><b>20:00</b></td><td>8</td><td>Корпоратив</td><td><span class="status s-new">Ожидает</span></td><td class="td-actions"><button class="act-btn act-view">Подтв.</button><button class="act-btn act-del">Отмена</button></td></tr>
+            <tr><td><b>B-205</b></td><td>Патимат С.</td><td>+7 964 500-60-70</td><td>22.05</td><td><b>20:30</b></td><td>3</td><td>—</td><td><span class="status s-done">Подтверждена</span></td><td class="td-actions"><button class="act-btn act-edit">Ред.</button><button class="act-btn act-del">Отмена</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ CONTENT ══════════════ -->
+  <div class="page" id="page-content">
+    <div class="page-header"><div><h2>Блоки страницы</h2><p>Управление секциями главной страницы</p></div></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><h3>Порядок и видимость блоков</h3></div>
+        <div class="card-body" style="padding:0">
+          <table>
+            <thead><tr><th>⠿</th><th>Блок</th><th>Вкл/Выкл</th><th></th></tr></thead>
+            <tbody id="visibilityTableBody">
+              <tr data-block="hero"><td class="drag-handle">⠿⠿</td><td>🏠 Hero (первый экран)</td><td><label class="toggle"><input type="checkbox" data-section="hero" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('hero')">✏️</button></td></tr>
+              <tr data-block="categories"><td class="drag-handle">⠿⠿</td><td>🍽️ Категории меню</td><td><label class="toggle"><input type="checkbox" data-section="categories" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('categories')">✏️</button></td></tr>
+              <tr data-block="dishes"><td class="drag-handle">⠿⠿</td><td>🔥 Хиты продаж</td><td><label class="toggle"><input type="checkbox" data-section="dishes" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('dishes')">✏️</button></td></tr>
+              <tr data-block="advantages"><td class="drag-handle">⠿⠿</td><td>✅ Преимущества</td><td><label class="toggle"><input type="checkbox" data-section="advantages" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('advantages')">✏️</button></td></tr>
+              <tr data-block="about"><td class="drag-handle">⠿⠿</td><td>🏛️ О нас</td><td><label class="toggle"><input type="checkbox" data-section="about" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('about')">✏️</button></td></tr>
+              <tr data-block="booking"><td class="drag-handle">⠿⠿</td><td>📅 Бронирование (форма)</td><td><label class="toggle"><input type="checkbox" data-section="booking" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('booking')">✏️</button></td></tr>
+              <tr data-block="reviews"><td class="drag-handle">⠿⠿</td><td>⭐ Отзывы</td><td><label class="toggle"><input type="checkbox" data-section="reviews" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('reviews')">✏️</button></td></tr>
+              <tr data-block="faq"><td class="drag-handle">⠿⠿</td><td>❓ FAQ</td><td><label class="toggle"><input type="checkbox" data-section="faq" checked/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('faq')">✏️</button></td></tr>
+              <tr data-block="promos"><td class="drag-handle">⠿⠿</td><td>🎁 Акции</td><td><label class="toggle"><input type="checkbox" data-section="promos"/><span class="toggle-slider"></span></label></td><td class="td-actions"><button class="tb-btn-sm" onclick="openBlockEditor('promos')">✏️</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="block-editor-card">
+        <div class="card-header"><h3 id="block-editor-title">✏️ Редактор блока</h3></div>
+        <div class="card-body" id="block-editor-body">
+
+          <div id="editor-placeholder" style="text-align:center;color:var(--muted);padding:40px 16px">
+            <div style="font-size:40px;margin-bottom:12px">✏️</div>
+            <p>Нажмите кнопку <strong>✏️</strong> в строке нужного блока слева, чтобы редактировать его содержимое</p>
+          </div>
+
+          <!-- Hero editor -->
+          <div id="editor-hero" style="display:none">
+            <div class="form-group"><label>Главный заголовок (H1)</label><input type="text" id="hero-editor-title"/></div>
+            <div class="form-group"><label>Подзаголовок</label><input type="text" id="hero-editor-subtitle"/></div>
+            <div class="form-row col2">
+              <div class="form-group"><label>Кнопка 1 (текст)</label><input type="text" id="hero-editor-btn1-text"/></div>
+              <div class="form-group"><label>Кнопка 1 (ссылка)</label><input type="text" id="hero-editor-btn1-url"/></div>
+            </div>
+            <div class="form-row col2">
+              <div class="form-group"><label>Кнопка 2 (текст)</label><input type="text" id="hero-editor-btn2-text"/></div>
+              <div class="form-group"><label>Кнопка 2 (ссылка)</label><input type="text" id="hero-editor-btn2-url"/></div>
+            </div>
+            <div class="form-group"><label>Фоновое изображение (URL)</label><input type="text" id="hero-editor-bg"/></div>
+            <button class="tb-btn" id="hero-editor-save" style="width:100%;justify-content:center">💾 Сохранить Hero блок</button>
+          </div>
+
+          <!-- Advantages editor -->
+          <div id="editor-advantages" style="display:none">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Редактирование четырёх карточек преимуществ</p>
+            <div id="adv-items"></div>
+            <button class="tb-btn" onclick="saveAdvantagesEditor()" style="width:100%;justify-content:center;margin-top:8px">💾 Сохранить преимущества</button>
+          </div>
+
+          <!-- About editor -->
+          <div id="editor-about" style="display:none">
+            <div class="form-group"><label>Заголовок раздела</label><input type="text" id="about-heading"/></div>
+            <div class="form-group"><label>Основной текст</label><textarea id="about-text" rows="5" style="resize:vertical;width:100%"></textarea></div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:600">Статистика:</p>
+            <div class="form-row col2">
+              <div class="form-group"><label>Значение 1</label><input type="text" id="about-stat1-val"/></div>
+              <div class="form-group"><label>Подпись 1</label><input type="text" id="about-stat1-label"/></div>
+            </div>
+            <div class="form-row col2">
+              <div class="form-group"><label>Значение 2</label><input type="text" id="about-stat2-val"/></div>
+              <div class="form-group"><label>Подпись 2</label><input type="text" id="about-stat2-label"/></div>
+            </div>
+            <div class="form-row col2">
+              <div class="form-group"><label>Значение 3</label><input type="text" id="about-stat3-val"/></div>
+              <div class="form-group"><label>Подпись 3</label><input type="text" id="about-stat3-label"/></div>
+            </div>
+            <button class="tb-btn" onclick="saveAboutEditor()" style="width:100%;justify-content:center">💾 Сохранить «О нас»</button>
+          </div>
+
+          <!-- Booking content editor -->
+          <div id="editor-booking" style="display:none">
+            <div class="form-group"><label>Заголовок формы</label><input type="text" id="booking-editor-heading"/></div>
+            <div class="form-group"><label>Подзаголовок</label><textarea id="booking-editor-subtitle" rows="3" style="resize:vertical;width:100%"></textarea></div>
+            <button class="tb-btn" onclick="saveBookingEditor()" style="width:100%;justify-content:center">💾 Сохранить «Бронирование»</button>
+          </div>
+
+          <!-- Redirect links for sections managed elsewhere -->
+          <div id="editor-categories" style="display:none">
+            <div style="text-align:center;padding:20px 0">
+              <p style="color:var(--muted);margin-bottom:16px">Категории меню управляются в разделе <strong>«Меню и блюда»</strong></p>
+              <button class="tb-btn" style="margin:0 auto" onclick="goToPage('menu')">→ Перейти в Меню</button>
+            </div>
+          </div>
+          <div id="editor-dishes" style="display:none">
+            <div style="text-align:center;padding:20px 0">
+              <p style="color:var(--muted);margin-bottom:16px">Хиты продаж отмечаются в разделе <strong>«Меню и блюда»</strong></p>
+              <button class="tb-btn" style="margin:0 auto" onclick="goToPage('menu')">→ Перейти в Меню</button>
+            </div>
+          </div>
+          <div id="editor-reviews" style="display:none">
+            <div style="text-align:center;padding:20px 0">
+              <p style="color:var(--muted);margin-bottom:16px">Отзывы управляются в разделе <strong>«Отзывы»</strong></p>
+              <button class="tb-btn" style="margin:0 auto" onclick="goToPage('reviews')">→ Перейти в Отзывы</button>
+            </div>
+          </div>
+          <div id="editor-faq" style="display:none">
+            <div style="text-align:center;padding:20px 0">
+              <p style="color:var(--muted);margin-bottom:16px">Вопросы и ответы управляются в разделе <strong>«FAQ»</strong></p>
+              <button class="tb-btn" style="margin:0 auto" onclick="goToPage('faq')">→ Перейти в FAQ</button>
+            </div>
+          </div>
+          <div id="editor-promos" style="display:none">
+            <div style="text-align:center;padding:20px 0">
+              <p style="color:var(--muted);margin-bottom:16px">Акции управляются в разделе <strong>«Акции»</strong></p>
+              <button class="tb-btn" style="margin:0 auto" onclick="goToPage('promos')">→ Перейти в Акции</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ REVIEWS ══════════════ -->
+  <div class="page" id="page-reviews">
+    <div class="page-header"><div><h2>Отзывы</h2><p>Модерация и управление отзывами</p></div><button class="tb-btn" onclick="openAddModal('modal-review')">+ Добавить отзыв</button></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="filter-row" style="margin:0" id="reviews-filter-row">
+          <button class="filter-btn active" data-status="all">Все</button>
+          <button class="filter-btn" data-status="pending">⏳ Ожидают</button>
+          <button class="filter-btn" data-status="approved">✅ Одобрены</button>
+          <button class="filter-btn" data-status="hidden">❌ Скрыты</button>
+        </div>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>Автор</th><th>Текст</th><th>Рейтинг</th><th>Источник</th><th>Дата</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="reviewsTableBody">
+            <!-- Reviews will populate here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ FAQ ══════════════ -->
+  <div class="page" id="page-faq">
+    <div class="page-header"><div><h2>FAQ — Частые вопросы</h2></div><button class="tb-btn" onclick="openAddModal('modal-faq')">+ Добавить вопрос</button></div>
+    <div class="card">
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>⠿</th><th>Вопрос</th><th>Ответ (кратко)</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="faqTableBody">
+            <!-- FAQ items will populate here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ PROMOS ══════════════ -->
+  <div class="page" id="page-promos">
+    <div class="page-header"><div><h2>Акции и промокоды</h2></div><button class="tb-btn" onclick="openAddModal('modal-promo')">+ Создать акцию</button></div>
+    <div class="grid3 mb20" id="promosGrid">
+      <!-- Promos will populate here dynamically -->
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Промокоды</h3><button class="tb-btn" style="font-size:12px;padding:6px 12px" onclick="openAddModal('modal-coupon')">+ Промокод</button></div>
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>Код</th><th>Скидка</th><th>Тип</th><th>Мин. заказ</th><th>Использований</th><th>Срок</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="couponsTableBody">
+            <!-- Coupons will populate here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ BLOG ══════════════ -->
+  <div class="page" id="page-blog">
+    <div class="page-header"><div><h2>Блог и новости</h2></div><button class="tb-btn" onclick="openAddModal('modal-blog')">+ Новая статья</button></div>
+    <div class="card">
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>Заголовок</th><th>Категория</th><th>Автор</th><th>Дата</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="blogTableBody">
+            <!-- Blog articles will populate here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SEO ══════════════ -->
+  <div class="page" id="page-seo">
+    <div class="page-header"><div><h2>SEO-настройки</h2><p>Управление мета-тегами, ЧПУ и разметкой</p></div><button class="tb-btn" onclick="saveSeoForm()">Сохранить всё</button></div>
+    <div class="filter-row mb20">
+      <button class="filter-btn active" onclick="showSeoPage(this,'seo-main')">🏠 Главная</button>
+      <button class="filter-btn" onclick="showSeoPage(this,'seo-menu')">🍽️ Меню</button>
+      <button class="filter-btn" onclick="showSeoPage(this,'seo-delivery')">🛵 Доставка</button>
+      <button class="filter-btn" onclick="showSeoPage(this,'seo-about')">🏛️ О нас</button>
+      <button class="filter-btn" onclick="showSeoPage(this,'seo-contacts')">📞 Контакты</button>
+      <button class="filter-btn" onclick="showSeoPage(this,'seo-blog')">📰 Блог</button>
+    </div>
+    <div id="seo-main">
+      <div class="grid2 mb20">
+        <div class="card">
+          <div class="card-header"><h3>Основные мета-теги</h3></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label>SEO Title <span style="color:var(--muted);font-weight:400">(рекомендуется 50–60 символов)</span></label>
+              <input type="text" id="seo-title" value="Рандеву — Семейное кафе в Дербенте | Доставка еды" oninput="updateSeoPreview()"/>
+              <div class="char-counter" id="seo-title-count">49 / 60 символов</div>
+            </div>
+            <div class="form-group">
+              <label>Meta Description <span style="color:var(--muted);font-weight:400">(рекомендуется 140–160 символов)</span></label>
+              <textarea id="seo-desc" oninput="updateSeoPreview()">Семейное кафе Рандеву в Дербенте. Доставка еды за 45 минут, онлайн-бронирование столов. Пицца, роллы, шашлыки. Работаем с 9:00 до 22:00 ежедневно.</textarea>
+              <div class="char-counter" id="seo-desc-count">151 / 160 символов</div>
+            </div>
+            <div class="form-group"><label>Slug / ЧПУ-ссылка</label><input type="text" id="seo-slug" value="/"/></div>
+            <div class="form-row col2">
+              <div class="form-group"><label>Canonical URL</label><input type="text" id="seo-canonical" value="https://randevu05.ru/"/></div>
+              <div class="form-group"><label>Robots</label><select id="seo-robots"><option value="index, follow">index, follow</option><option value="noindex, follow">noindex, follow</option><option value="noindex, nofollow">noindex, nofollow</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Open Graph (соцсети)</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>OG Title</label><input type="text" id="seo-ogTitle" value="Рандеву — Семейное кафе | Дербент"/></div>
+            <div class="form-group"><label>OG Description</label><textarea id="seo-ogDesc" style="min-height:60px">Вкусная еда у вас дома или в нашем уютном зале. Доставка за 45 минут по Дербенту.</textarea></div>
+            <div class="form-group"><label>OG Image (1200×628)</label><input type="text" id="seo-ogImage" value="/og-image.jpg"/></div>
+            <div class="form-row col2">
+              <div class="form-group"><label>OG Type</label><select id="seo-ogType"><option value="website">website</option><option value="article">article</option></select></div>
+              <div class="form-group"><label>Twitter Card</label><select id="seo-twitterCard"><option value="summary_large_image">summary_large_image</option><option value="summary">summary</option></select></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid2 mb20">
+        <div class="card">
+          <div class="card-header"><h3>👁️ Предпросмотр в Google</h3></div>
+          <div class="card-body">
+            <div class="seo-preview">
+              <div class="seo-url">randevu05.ru</div>
+              <div class="seo-title" id="preview-title">Рандеву — Семейное кафе в Дербенте | Доставка еды</div>
+              <div class="seo-desc" id="preview-desc">Семейное кафе Рандеву в Дербенте. Доставка еды за 45 минут, онлайн-бронирование столов. Пицца, роллы, шашлыки...</div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:10px 14px">
+                <span style="font-size:12px;color:var(--muted)">Sitemap.xml</span>
+                <span class="badge badge-green">✓ Автогенерация</span>
+              </div>
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:10px 14px">
+                <span style="font-size:12px;color:var(--muted)">robots.txt</span>
+                <button class="act-btn act-edit" style="font-size:12px">Редактировать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Schema.org разметка</h3></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px"><span style="font-size:13px;font-weight:600">LocalBusiness</span><label class="toggle"><input type="checkbox" id="seo-schemaLocalBusiness" checked/><span class="toggle-slider"></span></label></div>
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px"><span style="font-size:13px;font-weight:600">Restaurant</span><label class="toggle"><input type="checkbox" id="seo-schemaRestaurant" checked/><span class="toggle-slider"></span></label></div>
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px"><span style="font-size:13px;font-weight:600">Menu + MenuItem</span><label class="toggle"><input type="checkbox" id="seo-schemaMenu" checked/><span class="toggle-slider"></span></label></div>
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px"><span style="font-size:13px;font-weight:600">AggregateRating</span><label class="toggle"><input type="checkbox" id="seo-schemaRating" checked/><span class="toggle-slider"></span></label></div>
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px"><span style="font-size:13px;font-weight:600">FAQPage</span><label class="toggle"><input type="checkbox" id="seo-schemaFaq" checked/><span class="toggle-slider"></span></label></div>
+              <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px"><span style="font-size:13px;font-weight:600">BreadcrumbList</span><label class="toggle"><input type="checkbox" id="seo-schemaBreadcrumb" checked/><span class="toggle-slider"></span></label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>301 Редиректы</h3><button class="tb-btn" style="font-size:12px;padding:6px 12px" onclick="addRedirect()">+ Добавить</button></div>
+        <div class="card-body" style="padding:0">
+          <table>
+            <thead><tr><th>Откуда (старый URL)</th><th>Куда (новый URL)</th><th>Тип</th><th></th></tr></thead>
+            <tbody id="redirectsTableBody">
+              <tr><td>/breeding.php?id=1</td><td>/menu/pizza/</td><td><span class="badge badge-blue">301</span></td><td class="td-actions"><button class="act-btn act-del">Удал.</button></td></tr>
+              <tr><td>/breeding.php?id=2</td><td>/menu/rolls/</td><td><span class="badge badge-blue">301</span></td><td class="td-actions"><button class="act-btn act-del">Удал.</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="seo-menu" style="display:none">
+      <div class="card"><div class="card-body"><p style="color:var(--muted)">SEO настройки для страницы «Меню» — аналогичная форма</p></div></div>
+    </div>
+    <div id="seo-delivery" style="display:none">
+      <div class="card"><div class="card-body"><p style="color:var(--muted)">SEO настройки для страницы «Доставка»</p></div></div>
+    </div>
+    <div id="seo-about" style="display:none">
+      <div class="card"><div class="card-body"><p style="color:var(--muted)">SEO настройки для страницы «О нас»</p></div></div>
+    </div>
+    <div id="seo-contacts" style="display:none">
+      <div class="card"><div class="card-body"><p style="color:var(--muted)">SEO настройки для страницы «Контакты»</p></div></div>
+    </div>
+    <div id="seo-blog" style="display:none">
+      <div class="card"><div class="card-body"><p style="color:var(--muted)">SEO настройки для блога</p></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ ANALYTICS ══════════════ -->
+  <div class="page" id="page-analytics">
+    <div class="page-header"><div><h2>Аналитика</h2></div></div>
+    <div class="stats-grid mb20">
+      <div class="stat-card" data-icon="👁️"><div class="sc-label">Посетителей/мес</div><div class="sc-value">3 420</div><div class="sc-delta up">↑ +18%</div></div>
+      <div class="stat-card" data-icon="🛒"><div class="sc-label">Конверсия в заказ</div><div class="sc-value">4.2%</div><div class="sc-delta up">↑ +0.8%</div></div>
+      <div class="stat-card" data-icon="⏱️"><div class="sc-label">Среднее время на сайте</div><div class="sc-value">3:24</div><div class="sc-delta up">↑ +40с</div></div>
+      <div class="stat-card" data-icon="📱"><div class="sc-label">Мобильный трафик</div><div class="sc-value">74%</div><div class="sc-delta up">↑ +5%</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="card-header"><h3>Трафик по дням (май)</h3></div><div class="card-body">
+        <div class="chart-bars" style="height:100px">
+          <div class="bar" style="height:60%"></div><div class="bar" style="height:75%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:95%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:85%"></div><div class="bar" style="height:90%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:82%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:92%"></div>
+        </div>
+      </div></div>
+      <div class="card"><div class="card-header"><h3>Источники трафика</h3></div><div class="card-body">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div><div class="flex-between mb8"><span style="font-size:13px;font-weight:600">Органический поиск</span><span style="font-size:13px;font-weight:700">52%</span></div><div style="background:var(--border);border-radius:100px;height:6px"><div style="background:var(--accent);width:52%;height:100%;border-radius:100px"></div></div></div>
+          <div><div class="flex-between mb8"><span style="font-size:13px;font-weight:600">Прямые переходы</span><span style="font-size:13px;font-weight:700">28%</span></div><div style="background:var(--border);border-radius:100px;height:6px"><div style="background:var(--blue);width:28%;height:100%;border-radius:100px"></div></div></div>
+          <div><div class="flex-between mb8"><span style="font-size:13px;font-weight:600">Соцсети</span><span style="font-size:13px;font-weight:700">12%</span></div><div style="background:var(--border);border-radius:100px;height:6px"><div style="background:var(--green);width:12%;height:100%;border-radius:100px"></div></div></div>
+          <div><div class="flex-between mb8"><span style="font-size:13px;font-weight:600">Реклама</span><span style="font-size:13px;font-weight:700">8%</span></div><div style="background:var(--border);border-radius:100px;height:6px"><div style="background:var(--yellow);width:8%;height:100%;border-radius:100px"></div></div></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MEDIA ══════════════ -->
+  <div class="page" id="page-media">
+    <div class="page-header"><div><h2>Медиабиблиотека</h2></div><button class="tb-btn">⬆ Загрузить файлы</button></div>
+    <div class="card mb20">
+      <div class="card-body" style="border:3px dashed var(--border);border-radius:10px;text-align:center;padding:40px;background:var(--bg)">
+        <div style="font-size:40px;margin-bottom:12px">📁</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:6px">Перетащите файлы сюда</div>
+        <div style="font-size:13px;color:var(--muted)">или <span style="color:var(--accent);cursor:pointer;font-weight:600">выберите файлы</span> · PNG, JPG, WebP · до 10MB</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Автоматическая конвертация в WebP и оптимизация</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Загруженные файлы (24)</h3><div class="search-bar"><input type="text" placeholder="Поиск..." style="width:200px"/></div></div>
+      <div class="card-body">
+        <div id="mediaGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ USERS ══════════════ -->
+  <div class="page" id="page-users">
+    <div class="page-header"><div><h2>Пользователи</h2></div><button class="tb-btn" onclick="openModal('modal-user')">+ Добавить</button></div>
+    <div class="card">
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>Пользователь</th><th>Email</th><th>Роль</th><th>Последний вход</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="usersTableBody">
+            <!-- Users will populate here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div class="card-header"><h3>Права доступа по ролям</h3></div>
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead><tr><th>Раздел</th><th style="text-align:center">Администратор</th><th style="text-align:center">Редактор</th><th style="text-align:center">Менеджер</th></tr></thead>
+          <tbody>
+            <tr><td>Дашборд</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
+            <tr><td>Заказы / Бронирования</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
+            <tr><td>Меню и блюда</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">❌</td></tr>
+            <tr><td>Контент / Блоки</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td><td style="text-align:center">❌</td></tr>
+            <tr><td>SEO настройки</td><td style="text-align:center">✅</td><td style="text-align:center">❌</td><td style="text-align:center">❌</td></tr>
+            <tr><td>Пользователи</td><td style="text-align:center">✅</td><td style="text-align:center">❌</td><td style="text-align:center">❌</td></tr>
+            <tr><td>Настройки сайта</td><td style="text-align:center">✅</td><td style="text-align:center">❌</td><td style="text-align:center">❌</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SETTINGS ══════════════ -->
+  <div class="page" id="page-settings">
+    <div class="page-header"><div><h2>Настройки сайта</h2></div><button class="tb-btn" onclick="saveSettingsForm()">Сохранить</button></div>
+    <div class="grid2">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-header"><h3>Контакты и адрес</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>Название кафе</label><input type="text" id="settings-brandName" value="Кафе «Рандеву»"/></div>
+            <div class="form-group"><label>Адрес</label><input type="text" id="settings-address" value="г. Дербент, ул. Гагарина, 10"/></div>
+            <div class="form-row col2">
+              <div class="form-group"><label>Телефон (бронь)</label><input type="tel" id="settings-phoneBooking" value="+7 (928) 565-74-72"/></div>
+              <div class="form-group"><label>Телефон (доставка)</label><input type="tel" id="settings-phoneDelivery" value="+7 (964) 007-07-07"/></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" id="settings-email" value="info@randevu05.ru"/></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Режим работы</h3></div>
+          <div class="card-body">
+            <div class="form-row col2">
+              <div class="form-group"><label>Ресторан — открытие</label><input type="time" id="settings-workTimeRestaurantOpen" value="09:00"/></div>
+              <div class="form-group"><label>Ресторан — закрытие</label><input type="time" id="settings-workTimeRestaurantClose" value="22:00"/></div>
+            </div>
+            <div class="form-row col2">
+              <div class="form-group"><label>Доставка — начало</label><input type="time" id="settings-workTimeDeliveryOpen" value="09:00"/></div>
+              <div class="form-group"><label>Доставка — конец</label><input type="time" id="settings-workTimeDeliveryClose" value="21:30"/></div>
+            </div>
+            <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:4px">
+              <span style="font-size:13px;font-weight:600">Работаем в выходные</span>
+              <label class="toggle"><input type="checkbox" id="settings-workWeekends" checked/><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-header"><h3>Соцсети и мессенджеры</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>ВКонтакте</label><input type="text" id="settings-vkLink" value="https://vk.com/randevu05"/></div>
+            <div class="form-group"><label>Instagram</label><input type="text" id="settings-igLink" value="https://instagram.com/randevu05"/></div>
+            <div class="form-group"><label>Telegram</label><input type="text" id="settings-tgLink" value="https://t.me/randevu05"/></div>
+            <div class="form-group"><label>WhatsApp (номер)</label><input type="text" id="settings-waPhone" value="+79640070707"/></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Аналитика и скрипты</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>Яндекс.Метрика ID</label><input type="text" id="settings-ymId" placeholder="12345678"/></div>
+            <div class="form-group"><label>Google Analytics ID</label><input type="text" id="settings-gaId" placeholder="G-XXXXXXXXXX"/></div>
+            <div class="form-group"><label>Google Tag Manager ID</label><input type="text" id="settings-gtmId" placeholder="GTM-XXXXXXX"/></div>
+            <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:4px">
+              <span style="font-size:13px;font-weight:600">Cookie-уведомление</span>
+              <label class="toggle"><input type="checkbox" id="settings-cookieAlert" checked/><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Интеграция Supabase</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>Supabase URL</label><input type="text" id="settings-supabaseUrl" placeholder="https://xxxx.supabase.co" value="https://bbvmdjybpejhrlmrhbcr.supabase.co"/></div>
+            <div class="form-group"><label>Supabase Anon Key</label><input type="password" id="settings-supabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."/></div>
+            <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 600;">Статус синхронизации:</span>
+              <span id="supabase-status-badge" style="font-size: 12px; font-weight: bold; padding: 4px 8px; border-radius: 4px; background: #E8E4E0; color: #6B6B6B;">Не подключен</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ══════════ MODALS ══════════ -->
+<div class="modal-overlay" id="modal-dish">
+  <div class="modal">
+    <div class="modal-header"><h3>➕ Добавить / редактировать блюдо</h3><button class="modal-close" onclick="closeModal('modal-dish')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="dish-id"/>
+      <div class="form-row col2">
+        <div class="form-group"><label>Название</label><input type="text" id="dish-name" placeholder="Пицца «Маргарита»"/></div>
+        <div class="form-group"><label>Категория</label><select id="dish-category"><option>Пиццы</option><option>Роллы</option><option>Шашлыки</option><option>Бургеры</option><option>Завтраки</option></select></div>
+      </div>
+      <div class="form-group"><label>Описание</label><textarea id="dish-description" placeholder="Состав, особенности..."></textarea></div>
+      <div class="form-row col3">
+        <div class="form-group"><label>Цена (₽)</label><input type="number" id="dish-price" placeholder="420"/></div>
+        <div class="form-group"><label>Цена со скидкой</label><input type="number" id="dish-discountPrice" placeholder=""/></div>
+        <div class="form-group"><label>Вес (г / порция)</label><input type="text" id="dish-weight" placeholder="350 г"/></div>
+      </div>
+      <div class="form-row col2">
+        <div class="form-group"><label>Калорийность (ккал)</label><input type="number" id="dish-calories" placeholder="320"/></div>
+        <div class="form-group"><label>Тег</label><select id="dish-tag"><option value="—">—</option><option value="Хит">Хит</option><option value="Новинка">Новинка</option><option value="Акция">Акция</option><option value="Вегетарианское">Вегетарианское</option></select></div>
+      </div>
+      <div class="form-group"><label>Фото (URL)</label><input type="text" id="dish-image" placeholder="https://..."/></div>
+      <div class="form-group"><label>Alt-текст фото (для SEO)</label><input type="text" id="dish-imageAlt" placeholder="Пицца Маргарита в кафе Рандеву"/></div>
+      <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px">
+        <span style="font-size:13px;font-weight:600">Активно (отображается в меню)</span>
+        <label class="toggle"><input type="checkbox" id="dish-isVisible" checked/><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-dish')">Отмена</button><button class="tb-btn" onclick="saveDishForm()">💾 Сохранить блюдо</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-booking">
+  <div class="modal">
+    <div class="modal-header"><h3>📅 Добавить / редактировать бронирование</h3><button class="modal-close" onclick="closeModal('modal-booking')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="booking-id"/>
+      <div class="form-row col2">
+        <div class="form-group"><label>Имя гостя</label><input type="text" id="booking-guestName"/></div>
+        <div class="form-group"><label>Телефон</label><input type="tel" id="booking-phone"/></div>
+      </div>
+      <div class="form-row col3">
+        <div class="form-group"><label>Дата</label><input type="date" id="booking-date"/></div>
+        <div class="form-group"><label>Время</label><input type="time" id="booking-time"/></div>
+        <div class="form-group"><label>Гостей</label><input type="number" id="booking-guestsCount" min="1" max="50"/></div>
+      </div>
+      <div class="form-group"><label>Пожелания</label><textarea id="booking-wishes"></textarea></div>
+      <div class="form-group">
+        <label>Статус</label>
+        <select id="booking-status">
+          <option value="pending">Ожидает подтверждения</option>
+          <option value="confirmed">Подтверждена</option>
+          <option value="cancelled">Отменена</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-booking')">Отмена</button><button class="tb-btn" onclick="saveBookingForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-faq">
+  <div class="modal">
+    <div class="modal-header"><h3>❓ Вопрос / ответ</h3><button class="modal-close" onclick="closeModal('modal-faq')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="faq-id"/>
+      <div class="form-group"><label>Вопрос</label><input type="text" id="faq-question" placeholder="Какая зона доставки?"/></div>
+      <div class="form-group"><label>Ответ</label><textarea id="faq-answer" placeholder="Подробный ответ..."></textarea></div>
+      <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px">
+        <span style="font-size:13px;font-weight:600">Отображать на сайте</span>
+        <label class="toggle"><input type="checkbox" id="faq-isVisible" checked/><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-faq')">Отмена</button><button class="tb-btn" onclick="saveFaqForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-review">
+  <div class="modal">
+    <div class="modal-header"><h3>⭐ Добавить / редактировать отзыв</h3><button class="modal-close" onclick="closeModal('modal-review')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="review-id"/>
+      <div class="form-row col2">
+        <div class="form-group"><label>Имя автора</label><input type="text" id="review-author"/></div>
+        <div class="form-group">
+          <label>Рейтинг</label>
+          <select id="review-rating">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Текст отзыва</label><textarea id="review-text"></textarea></div>
+      <div class="form-row col2">
+        <div class="form-group">
+          <label>Источник</label>
+          <select id="review-source">
+            <option value="Сайт">Сайт</option>
+            <option value="Яндекс.Карты">Яндекс.Карты</option>
+            <option value="Google Maps">Google Maps</option>
+            <option value="2GIS">2GIS</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Дата</label><input type="date" id="review-date"/></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-review')">Отмена</button><button class="tb-btn" onclick="saveReviewForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-promo">
+  <div class="modal">
+    <div class="modal-header"><h3>🎁 Создать / редактировать акцию</h3><button class="modal-close" onclick="closeModal('modal-promo')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="promo-id"/>
+      <div class="form-group"><label>Заголовок акции</label><input type="text" id="promo-title" placeholder="Комбо-ланч за 350 ₽"/></div>
+      <div class="form-group"><label>Описание</label><textarea id="promo-description" placeholder="Подробные условия акции..."></textarea></div>
+      <div class="form-row col2">
+        <div class="form-group"><label>Дата начала</label><input type="date" id="promo-startDate"/></div>
+        <div class="form-group"><label>Дата окончания</label><input type="date" id="promo-endDate"/></div>
+      </div>
+      <div class="form-group"><label>Изображение</label><input type="text" id="promo-image" placeholder="URL изображения..."/></div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-promo')">Отмена</button><button class="tb-btn" onclick="savePromoForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <div class="modal-header"><h3>👤 Добавить / редактировать пользователя</h3><button class="modal-close" onclick="closeModal('modal-user')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="user-email-original"/>
+      <div class="form-row col2">
+        <div class="form-group"><label>Имя</label><input type="text" id="user-name"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="user-email"/></div>
+      </div>
+      <div class="form-row col2">
+        <div class="form-group"><label>Пароль</label><input type="text" id="user-password" placeholder="Сгенерировать"/></div>
+        <div class="form-group">
+          <label>Роль</label>
+          <select id="user-role">
+            <option value="Менеджер">Менеджер</option>
+            <option value="Редактор">Редактор</option>
+            <option value="Администратор">Администратор</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-user')">Отмена</button><button class="tb-btn" onclick="saveUserForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-blog">
+  <div class="modal" style="width:700px">
+    <div class="modal-header"><h3>📰 Добавить / редактировать статью</h3><button class="modal-close" onclick="closeModal('modal-blog')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="blog-id"/>
+      <div class="form-group"><label>Заголовок статьи</label><input type="text" id="blog-title" placeholder="Новинки меню — лето 2026"/></div>
+      <div class="form-row col2">
+        <div class="form-group"><label>Slug (ЧПУ-ссылка)</label><input type="text" id="blog-slug" placeholder="novinka-menu-leto-2026"/></div>
+        <div class="form-group">
+          <label>Категория</label>
+          <select id="blog-category">
+            <option value="Новости">Новости</option>
+            <option value="Акции">Акции</option>
+            <option value="О кафе">О кафе</option>
+            <option value="Рецепты">Рецепты</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Краткое описание</label><textarea id="blog-description" style="min-height:60px"></textarea></div>
+      <div class="form-group"><label>Изображение (URL)</label><input type="text" id="blog-image"/></div>
+      <div class="form-group"><label>SEO Title</label><input type="text" id="blog-seoTitle"/></div>
+      <div class="form-group"><label>SEO Description</label><textarea id="blog-seoDesc" style="min-height:50px"></textarea></div>
+      <div class="form-group">
+        <label>Статус</label>
+        <select id="blog-status">
+          <option value="Черновик">Черновик</option>
+          <option value="Опубликована">Опубликована</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-blog')">Отмена</button><button class="tb-btn" onclick="saveBlogForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-category">
+  <div class="modal">
+    <div class="modal-header"><h3>📁 Добавить / редактировать категорию</h3><button class="modal-close" onclick="closeModal('modal-category')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="category-id-original"/>
+      <div class="form-group"><label>Название категории</label><input type="text" id="category-name" placeholder="Например, Пиццы"/></div>
+      <div class="form-group"><label>Иконка (Эмодзи)</label><input type="text" id="category-icon" placeholder="Например, 🍕"/></div>
+      <div class="form-group"><label>ID категории (латиницей, для URL)</label><input type="text" id="category-id" placeholder="Например, pizzas"/></div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-category')">Отмена</button><button class="tb-btn" onclick="saveCategoryForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-coupon">
+  <div class="modal">
+    <div class="modal-header"><h3>🎟️ Добавить / редактировать промокод</h3><button class="modal-close" onclick="closeModal('modal-coupon')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="coupon-code-original"/>
+      <div class="form-row col2">
+        <div class="form-group"><label>Код</label><input type="text" id="coupon-code" placeholder="NEW2026"/></div>
+        <div class="form-group"><label>Скидка</label><input type="number" id="coupon-discount" placeholder="15"/></div>
+      </div>
+      <div class="form-row col2">
+        <div class="form-group">
+          <label>Тип скидки</label>
+          <select id="coupon-type">
+            <option value="percent">Процент (%)</option>
+            <option value="fixed">Фиксированная (₽)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Минимальный заказ (₽)</label><input type="number" id="coupon-minOrder" placeholder="500"/></div>
+      </div>
+      <div class="form-row col2">
+        <div class="form-group"><label>Лимит использований</label><input type="number" id="coupon-limit" placeholder="100"/></div>
+        <div class="form-group"><label>Срок действия</label><input type="date" id="coupon-expiry"/></div>
+      </div>
+      <div class="flex-between" style="background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:10px">
+        <span style="font-size:13px;font-weight:600">Активен</span>
+        <label class="toggle"><input type="checkbox" id="coupon-isActive" checked/><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn outline" onclick="closeModal('modal-coupon')">Отмена</button><button class="tb-btn" onclick="saveCouponForm()">💾 Сохранить</button></div>
+  </div>
+</div>
+
+<script>
+const pageTitles={dashboard:'Дашборд',menu:'Меню и блюда',orders:'Заказы',bookings:'Бронирования',content:'Блоки страницы',reviews:'Отзывы',faq:'FAQ',promos:'Акции',blog:'Блог',seo:'SEO',analytics:'Аналитика',media:'Медиа',users:'Пользователи',settings:'Настройки'};
+
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg) pg.classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('pageTitle').textContent=pageTitles[id]||id;
+  sessionStorage.setItem('admin_active_page',id);
+  renderAll();
+}
+
+function goToPage(id) {
+  const navEl = document.querySelector(`.sb-item[onclick*="'${id}'"]`);
+  showPage(id, navEl);
+}
+
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+
+function showSeoPage(btn,id){
+  document.querySelectorAll('#page-seo > [id^=seo-]').forEach(d=>d.style.display='none');
+  btn.closest('.filter-row')?.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el) el.style.display='block';
+  btn.classList.add('active');
+}
+
+function updateSeoPreview(){
+  const t=document.getElementById('seo-title').value;
+  const d=document.getElementById('seo-desc').value;
+  document.getElementById('preview-title').textContent=t;
+  document.getElementById('preview-desc').textContent=d.substring(0,160)+(d.length>160?'...':'');
+  const tc=document.getElementById('seo-title-count');
+  tc.textContent=t.length+' / 60 символов';
+  tc.className='char-counter'+(t.length>60?' bad':t.length>50?' warn':'');
+  const dc=document.getElementById('seo-desc-count');
+  dc.textContent=d.length+' / 160 символов';
+  dc.className='char-counter'+(d.length>160?' bad':d.length>140?' warn':'');
+}
+
+// Redirects DB handling (stored in localStorage key randevu_redirects)
+const defaultRedirects = [
+  { from: '/breeding.php?id=1', to: '/menu/pizza/', type: '301' },
+  { from: '/breeding.php?id=2', to: '/menu/rolls/', type: '301' }
+];
+
+function getRedirects() {
+  const data = localStorage.getItem('randevu_redirects');
+  if (!data) {
+    localStorage.setItem('randevu_redirects', JSON.stringify(defaultRedirects));
+    return defaultRedirects;
+  }
+  try {
+    return JSON.parse(data);
+  } catch (e) {
+    return defaultRedirects;
+  }
+}
+
+function saveRedirects(list) {
+  localStorage.setItem('randevu_redirects', JSON.stringify(list));
+}
+
+function addRedirect() {
+  const fromUrl = prompt("Введите старый URL (например, /old-page.php):");
+  if (!fromUrl) return;
+  const toUrl = prompt("Введите новый URL (например, /menu/):");
+  if (!toUrl) return;
+  const list = getRedirects();
+  list.push({ from: fromUrl, to: toUrl, type: '301' });
+  saveRedirects(list);
+  renderRedirects();
+}
+
+function deleteRedirect(fromUrl) {
+  if (confirm(`Удалить редирект для ${fromUrl}?`)) {
+    const list = getRedirects().filter(r => r.from !== fromUrl);
+    saveRedirects(list);
+    renderRedirects();
+  }
+}
+
+function renderRedirects() {
+  const list = getRedirects();
+  const tbody = document.getElementById('redirectsTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = list.map(r => `
+    <tr>
+      <td>${r.from}</td>
+      <td>${r.to}</td>
+      <td><span class="badge badge-blue">${r.type}</span></td>
+      <td class="td-actions">
+        <button class="act-btn act-del" onclick="deleteRedirect('${r.from.replace(/'/g,"\\'")}')">Удал.</button>
+      </td>
+    </tr>`).join('');
+}
+
+// Date helpers
+function getTodayString() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function getActiveStatus(filterRowId) {
+  const activeBtn = document.querySelector(`#${filterRowId} .filter-btn.active`);
+  return activeBtn ? activeBtn.dataset.status : 'all';
+}
+
+// Stats and Dashboard renderer
+function renderDashboard() {
+  if (!window.DataStore) return;
+  const today = getTodayString();
+  const orders = DataStore.getOrders();
+  const bookings = DataStore.getBookings();
+  const reviews = DataStore.getReviews();
+
+  // Orders today
+  const ordersToday = orders.filter(o => o.date === today);
+  document.getElementById('stat-orders-today').textContent = ordersToday.length;
+  // Yesterday's orders for delta
+  const yesterdayDate = new Date();
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterdayStr = yesterdayDate.getFullYear() + '-' + String(yesterdayDate.getMonth() + 1).padStart(2, '0') + '-' + String(yesterdayDate.getDate()).padStart(2, '0');
+  const ordersYesterday = orders.filter(o => o.date === yesterdayStr);
+  const diff = ordersToday.length - ordersYesterday.length;
+  document.getElementById('stat-orders-delta').textContent = diff >= 0 ? `↑ +${diff} к вчера` : `↓ ${diff} к вчера`;
+  document.getElementById('stat-orders-delta').className = `sc-delta ${diff >= 0 ? 'up' : 'down'}`;
+
+  // Revenue today
+  const revenueToday = ordersToday.reduce((sum, o) => o.status !== 'cancel' && o.status !== 'cancelled' ? sum + o.total : sum, 0);
+  document.getElementById('stat-revenue-today').textContent = revenueToday.toLocaleString('ru-RU') + ' ₽';
+  // Yesterday's revenue for delta
+  const revenueYesterday = ordersYesterday.reduce((sum, o) => o.status !== 'cancel' && o.status !== 'cancelled' ? sum + o.total : sum, 0);
+  let revPercent = 0;
+  if (revenueYesterday > 0) revPercent = Math.round((revenueToday - revenueYesterday) / revenueYesterday * 100);
+  else if (revenueToday > 0) revPercent = 100;
+  document.getElementById('stat-revenue-delta').textContent = revPercent >= 0 ? `↑ +${revPercent}%` : `↓ ${revPercent}%`;
+  document.getElementById('stat-revenue-delta').className = `sc-delta ${revPercent >= 0 ? 'up' : 'down'}`;
+
+  // Bookings today
+  const bookingsToday = bookings.filter(b => b.date === today);
+  const confirmedBookingsToday = bookingsToday.filter(b => b.status === 'confirmed');
+  document.getElementById('stat-bookings-today').textContent = bookingsToday.length;
+  
+  const pendingBookings = bookings.filter(b => b.status === 'pending');
+  const freeTables = Math.max(0, 10 - confirmedBookingsToday.length);
+
+  const bookingsStatPending = document.getElementById('bookings-stat-pending');
+  if (bookingsStatPending) bookingsStatPending.textContent = pendingBookings.length;
+  const bookingsStatFree = document.getElementById('bookings-stat-free');
+  if (bookingsStatFree) bookingsStatFree.textContent = freeTables;
+
+  document.getElementById('stat-bookings-delta').textContent = `↑ +${pendingBookings.length} ожидает`;
+  document.getElementById('stat-bookings-delta').className = 'sc-delta up';
+
+  // Rating
+  const approvedReviews = reviews.filter(r => r.status === 'approved' || r.status === 'active');
+  const avgRating = approvedReviews.length > 0 ? (approvedReviews.reduce((sum, r) => sum + r.rating, 0) / approvedReviews.length).toFixed(1) : '5.0';
+  document.getElementById('stat-rating').textContent = avgRating;
+  document.getElementById('stat-rating-delta').textContent = `↑ ${approvedReviews.length} отзывов`;
+
+  // Latest orders table
+  const tbody = document.getElementById('dashboardOrdersTableBody');
+  if (tbody) {
+    const statusClassMap = {'new':'s-new','progress':'s-progress','done':'s-done','cancel':'s-cancel'};
+    const statusTextMap = {'new':'Новый','progress':'В пути','done':'Доставлен','cancel':'Отменён'};
+    const sorted = [...orders].sort((a, b) => b.id - a.id).slice(0, 5);
+    tbody.innerHTML = sorted.map(o => `
+      <tr style="cursor:pointer" onclick="openOrderModal(${o.id})">
+        <td>#${o.id}</td>
+        <td>${o.clientName}</td>
+        <td><b>${o.total} ₽</b></td>
+        <td><span class="status ${statusClassMap[o.status]||'s-new'}">${statusTextMap[o.status]||o.status}</span></td>
+      </tr>`).join('');
+  }
+
+  // Activity Feed
+  const feed = document.getElementById('activityFeed');
+  if (feed) {
+    feed.innerHTML = '';
+    let feedItems = [];
+
+    // Recent orders (last 3)
+    orders.slice(-3).forEach(o => {
+      feedItems.push({
+        text: `Новый заказ #${o.id} — ${o.clientName}, ${o.total} ₽`,
+        color: 'var(--blue)',
+        time: o.time || 'Сегодня'
+      });
+    });
+
+    // Recent confirmed bookings
+    bookings.filter(b => b.status === 'confirmed').slice(-2).forEach(b => {
+      feedItems.push({
+        text: `Бронь подтверждена — стол на ${b.guestsCount} чел., ${b.time}`,
+        color: 'var(--green)',
+        time: b.time
+      });
+    });
+
+    // Recent pending reviews
+    reviews.filter(r => r.status === 'pending').slice(-2).forEach(r => {
+      feedItems.push({
+        text: `Новый отзыв от ${r.author} — ожидает модерации`,
+        color: 'var(--yellow)',
+        time: r.date
+      });
+    });
+
+    feed.innerHTML = feedItems.slice(0, 4).map(item => `
+      <div class="feed-item">
+        <div class="feed-dot" style="background:${item.color}"></div>
+        <div>
+          <div class="feed-text">${item.text}</div>
+          <div class="feed-time">${item.time}</div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function changeOrderStatus(id, status) {
+  try {
+    const orders = JSON.parse(localStorage.getItem('randevu_orders') || '[]');
+    const idx = orders.findIndex(o => o.id === parseInt(id));
+    if (idx >= 0) {
+      orders[idx] = { ...orders[idx], status, _synced: false };
+      localStorage.setItem('randevu_orders', JSON.stringify(orders));
+    }
+  } catch(e) { DataStore.updateOrderStatus(id, status); }
+  renderAll();
+}
+
+function changeBookingStatus(id, status) {
+  try {
+    const bookings = JSON.parse(localStorage.getItem('randevu_bookings') || '[]');
+    const idx = bookings.findIndex(b => b.id === id || b.id === String(id));
+    if (idx >= 0) {
+      bookings[idx] = { ...bookings[idx], status, _synced: false };
+      localStorage.setItem('randevu_bookings', JSON.stringify(bookings));
+    }
+  } catch(e) { DataStore.updateBookingStatus(id, status); }
+  renderAll();
+}
+
+function renderOrders() {
+  if (!window.DataStore) return;
+  const orders = DataStore.getOrders();
+  
+  // Count stats
+  const countNew = orders.filter(o => o.status === 'new').length;
+  const countProgress = orders.filter(o => o.status === 'progress').length;
+  const countDone = orders.filter(o => o.status === 'done').length;
+  const countCancel = orders.filter(o => o.status === 'cancel').length;
+  
+  document.getElementById('orders-stat-new').textContent = countNew;
+  document.getElementById('orders-stat-progress').textContent = countProgress;
+  document.getElementById('orders-stat-done').textContent = countDone;
+  document.getElementById('orders-stat-cancel').textContent = countCancel;
+  
+  const statusFilter = getActiveStatus('orders-filter-row');
+  const query = document.getElementById('orders-search-input').value.toLowerCase().trim();
+  
+  let filtered = orders;
+  if (statusFilter !== 'all') {
+    filtered = filtered.filter(o => o.status === statusFilter);
+  }
+  if (query) {
+    filtered = filtered.filter(o => 
+      String(o.id).includes(query) || 
+      o.clientName.toLowerCase().includes(query) || 
+      o.phone.includes(query) || 
+      (o.address && o.address.toLowerCase().includes(query)) ||
+      o.items.some(item => item.name.toLowerCase().includes(query))
+    );
+  }
+  
+  const tbody = document.getElementById('ordersTableBody');
+  if (tbody) {
+    const scMap = {'new':'s-new','progress':'s-progress','done':'s-done','cancel':'s-cancel'};
+    const stMap = {'new':'Новый','progress':'В пути','done':'Доставлен','cancel':'Отменён'};
+    filtered.sort((a, b) => b.id - a.id);
+    tbody.innerHTML = filtered.map(o => {
+      const itemsStr = o.items.map(item => `${item.name} × ${item.quantity}`).join(', ');
+      const sc = scMap[o.status] || 's-new';
+      const st = stMap[o.status] || o.status;
+      let actionsHtml = '';
+      if (o.status === 'new') {
+        actionsHtml = `<button class="act-btn act-view" onclick="changeOrderStatus(${o.id},'progress')">В работу</button><button class="act-btn act-edit" onclick="openOrderModal(${o.id})">Детали</button>`;
+      } else if (o.status === 'progress') {
+        actionsHtml = `<button class="act-btn act-view" onclick="changeOrderStatus(${o.id},'done')">Доставлен</button><button class="act-btn act-edit" onclick="openOrderModal(${o.id})">Детали</button>`;
+      } else {
+        actionsHtml = `<button class="act-btn act-edit" onclick="openOrderModal(${o.id})">Детали</button>`;
+      }
+      return `<tr>
+        <td><b>#${o.id}</b></td>
+        <td>${o.clientName}</td>
+        <td>${o.phone}</td>
+        <td style="max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${itemsStr}">${itemsStr}</td>
+        <td><b>${o.total} ₽</b></td>
+        <td>${o.paymentMethod||'—'}</td>
+        <td><span class="status ${sc}">${st}</span></td>
+        <td>${o.time||'—'}</td>
+        <td class="td-actions">${actionsHtml}</td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function renderBookings() {
+  if (!window.DataStore) return;
+  const bookings = DataStore.getBookings();
+  const today = getTodayString();
+  
+  // Count stats
+  const countToday = bookings.filter(b => b.date === today).length;
+  const countPending = bookings.filter(b => b.status === 'pending').length;
+  const confirmedToday = bookings.filter(b => b.date === today && b.status === 'confirmed').length;
+  const freeTables = Math.max(0, 10 - confirmedToday);
+  
+  document.getElementById('bookings-stat-today').textContent = countToday;
+  document.getElementById('bookings-stat-pending').textContent = countPending;
+  document.getElementById('bookings-stat-free').textContent = freeTables;
+  
+  const dateFilter = document.getElementById('bookings-date-filter').value;
+  const statusFilter = document.getElementById('bookings-status-filter').value;
+
+  // Update title based on filter
+  const bookingsTitle = document.getElementById('bookings-title');
+  if (bookingsTitle) {
+    if (dateFilter === today) bookingsTitle.textContent = 'Брони на сегодня';
+    else if (dateFilter) bookingsTitle.textContent = `Брони на ${dateFilter.split('-').reverse().join('.')}`;
+    else bookingsTitle.textContent = `Все бронирования (${bookings.length})`;
+  }
+
+  let filtered = bookings;
+  if (dateFilter) {
+    filtered = filtered.filter(b => b.date === dateFilter);
+  }
+  if (statusFilter) {
+    filtered = filtered.filter(b => b.status === statusFilter);
+  }
+  
+  const tbody = document.getElementById('bookingsTableBody');
+  if (tbody) {
+    filtered.sort((a, b) => {
+      if (a.date !== b.date) return a.date.localeCompare(b.date);
+      return a.time.localeCompare(b.time);
+    });
+    const scMap = {'pending':'s-new','confirmed':'s-done','cancelled':'s-cancel'};
+    const stMap = {'pending':'Ожидает','confirmed':'Подтверждена','cancelled':'Отменена'};
+    tbody.innerHTML = filtered.map(b => {
+      const sc = scMap[b.status] || 's-new';
+      const st = stMap[b.status] || b.status;
+      let actionsHtml = '';
+      if (b.status === 'pending') {
+        actionsHtml = `<button class="act-btn act-view" onclick="changeBookingStatus('${b.id}','confirmed')">Подтв.</button><button class="act-btn act-del" onclick="changeBookingStatus('${b.id}','cancelled')">Отмена</button>`;
+      } else if (b.status === 'confirmed') {
+        actionsHtml = `<button class="act-btn act-edit" onclick="editBooking('${b.id}')">Ред.</button><button class="act-btn act-del" onclick="changeBookingStatus('${b.id}','cancelled')">Отмена</button>`;
+      } else {
+        actionsHtml = `<button class="act-btn act-edit" onclick="editBooking('${b.id}')">Ред.</button><button class="act-btn act-del" onclick="deleteBooking('${b.id}')">Удал.</button>`;
+      }
+      let displayDate = b.date;
+      if (b.date) {
+        const parts = b.date.split('-');
+        if (parts.length === 3) displayDate = `${parts[2]}.${parts[1]}`;
+      }
+      return `<tr>
+        <td><b>${b.id}</b></td>
+        <td>${b.guestName}</td>
+        <td>${b.phone}</td>
+        <td>${displayDate}</td>
+        <td><b>${b.time}</b></td>
+        <td>${b.guestsCount}</td>
+        <td style="max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${b.wishes||'—'}">${b.wishes||'—'}</td>
+        <td><span class="status ${sc}">${st}</span></td>
+        <td class="td-actions">${actionsHtml}</td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function deleteBooking(id) {
+  if (confirm(`Вы уверены, что хотите удалить бронь ${id}?`)) {
+    DataStore.deleteBooking(id);
+    renderAll();
+  }
+}
+
+function renderCategories() {
+  if (!window.DataStore) return;
+  const categories = DataStore.getCategories();
+  const dishes = DataStore.getDishes();
+  
+  const counts = {};
+  dishes.forEach(d => {
+    counts[d.category] = (counts[d.category] || 0) + 1;
+  });
+  
+  const tbody = document.getElementById('catTable');
+  if (tbody) {
+    tbody.innerHTML = categories.map(cat => {
+      const dishCount = counts[cat.name] || 0;
+      const n = cat.name.replace(/'/g, "\\'");
+      return `<tr>
+        <td>${cat.icon||'🍽️'} ${cat.name}</td>
+        <td>${dishCount}</td>
+        <td><span class="badge badge-green">Активна</span></td>
+        <td class="td-actions">
+          <button class="act-btn act-edit" onclick="editCategory('${n}')">Ред.</button>
+          <button class="act-btn act-del" onclick="deleteCategory('${n}')">Удал.</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+  
+  const dishCatSelect = document.getElementById('dish-category');
+  if (dishCatSelect) {
+    const val = dishCatSelect.value;
+    dishCatSelect.innerHTML = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    if (val) dishCatSelect.value = val;
+  }
+  
+  const dishCatFilter = document.getElementById('dish-category-filter');
+  if (dishCatFilter) {
+    const val = dishCatFilter.value;
+    dishCatFilter.innerHTML = '<option value="">Все категории</option>' + categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    if (val) dishCatFilter.value = val;
+  }
+}
+
+function deleteCategory(name) {
+  if (confirm(`Вы уверены, что хотите удалить категорию "${name}"? Все блюда в ней останутся без изменений.`)) {
+    DataStore.deleteCategory(name);
+    renderAll();
+  }
+}
+
+function renderAllDishes() {
+  if (!window.DataStore) return;
+  const dishes = DataStore.getDishes();
+  
+  const query = document.getElementById('dish-search-input').value.toLowerCase().trim();
+  const categoryFilter = document.getElementById('dish-category-filter').value;
+  
+  let filtered = dishes;
+  if (categoryFilter) {
+    filtered = filtered.filter(d => d.category === categoryFilter);
+  }
+  if (query) {
+    filtered = filtered.filter(d => 
+      d.name.toLowerCase().includes(query) || 
+      (d.description && d.description.toLowerCase().includes(query))
+    );
+  }
+  
+  const tbody = document.getElementById('allDishesTableBody');
+  if (tbody) {
+    tbody.innerHTML = filtered.map(d => {
+      const priceText = d.discountPrice ? `<s>${d.price}</s> ${d.discountPrice} ₽` : `${d.price} ₽`;
+      const statusBadge = d.isVisible ? `<span class="badge badge-green">Активно</span>` : `<span class="badge badge-yellow">Скрыто</span>`;
+      let tagBadge = '';
+      if (d.isHit || d.tag === 'Хит') tagBadge = `<span class="badge badge-blue">Хит</span>`;
+      else if (d.isNew || d.tag === 'Новинка') tagBadge = `<span class="badge badge-green">Новинка</span>`;
+      else if (d.isPromo || d.tag === 'Акция') tagBadge = `<span class="badge badge-yellow">Акция</span>`;
+      else if (d.tag && d.tag !== '—') tagBadge = `<span class="badge badge-gray">${d.tag}</span>`;
+      return `<tr>
+        <td><b>${d.name}</b></td>
+        <td>${d.category}</td>
+        <td><b>${priceText}</b></td>
+        <td>${d.weight||'—'}</td>
+        <td>${statusBadge}</td>
+        <td>${tagBadge}</td>
+        <td class="td-actions">
+          <button class="act-btn act-edit" onclick="editDish(${d.id})">Ред.</button>
+          <button class="act-btn act-del" onclick="deleteDish(${d.id})">Удал.</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function deleteDish(id) {
+  if (confirm("Вы уверены, что хотите удалить это блюдо?")) {
+    DataStore.deleteDish(id);
+    renderAll();
+  }
+}
+
+function renderPopularDishes() {
+  if (!window.DataStore) return;
+  const orders = DataStore.getOrders();
+  const dishes = DataStore.getDishes();
+  
+  const counts = {};
+  orders.forEach(o => {
+    if (o.status !== 'cancel' && o.status !== 'cancelled') {
+      o.items.forEach(item => {
+        counts[item.dishId] = (counts[item.dishId] || 0) + item.quantity;
+      });
+    }
+  });
+  
+  const list = dishes.map(d => {
+    const sold = counts[d.id] || 0;
+    return {
+      name: d.name,
+      sold: sold,
+      revenue: sold * d.price
+    };
+  });
+  
+  list.sort((a, b) => b.sold - a.sold);
+  
+  const tbody = document.getElementById('popularDishesTableBody');
+  if (tbody) {
+    tbody.innerHTML = list.slice(0, 5).map(d =>
+      `<tr><td>${d.name}</td><td><b>${d.sold}</b></td><td>${d.revenue.toLocaleString('ru-RU')} ₽</td></tr>`
+    ).join('');
+  }
+}
+
+function renderContentBlocks() {
+  if (!window.DataStore) return;
+  const visibility = DataStore.getVisibility();
+  document.querySelectorAll('#visibilityTableBody input[type="checkbox"]').forEach(cb => {
+    const section = cb.dataset.section;
+    if (section && visibility[section] !== undefined) {
+      cb.checked = (visibility[section] !== false);
+    }
+  });
+}
+
+function initVisibilityToggles() {
+  const tbody = document.getElementById('visibilityTableBody');
+  if (!tbody) return;
+
+  // Restore saved block order
+  try {
+    const savedOrder = JSON.parse(localStorage.getItem('randevu_section_order') || 'null');
+    if (Array.isArray(savedOrder)) {
+      savedOrder.forEach(blockKey => {
+        const row = tbody.querySelector(`tr[data-block="${blockKey}"]`);
+        if (row) tbody.appendChild(row);
+      });
+    }
+  } catch(e) {}
+
+  // Visibility toggles
+  tbody.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      const section = this.dataset.section;
+      if (section) {
+        DataStore.saveVisibility({ [section]: this.checked });
+        renderAll();
+      }
+    });
+  });
+
+  // Drag-and-drop reordering
+  let dragSrc = null;
+
+  tbody.querySelectorAll('tr').forEach(row => {
+    row.draggable = true;
+
+    row.addEventListener('dragstart', e => {
+      dragSrc = row;
+      setTimeout(() => row.classList.add('dragging'), 0);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    row.addEventListener('dragend', () => {
+      row.classList.remove('dragging');
+      tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over'));
+      _saveSectionOrder();
+    });
+
+    row.addEventListener('dragover', e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      if (dragSrc !== row) {
+        tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over'));
+        row.classList.add('drag-over');
+      }
+    });
+
+    row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+
+    row.addEventListener('drop', e => {
+      e.preventDefault();
+      if (dragSrc && dragSrc !== row) {
+        const allRows = Array.from(tbody.querySelectorAll('tr'));
+        const srcIdx = allRows.indexOf(dragSrc);
+        const dstIdx = allRows.indexOf(row);
+        if (srcIdx < dstIdx) tbody.insertBefore(dragSrc, row.nextSibling);
+        else tbody.insertBefore(dragSrc, row);
+      }
+    });
+  });
+}
+
+function _saveSectionOrder() {
+  const tbody = document.getElementById('visibilityTableBody');
+  if (!tbody) return;
+  const order = Array.from(tbody.querySelectorAll('tr[data-block]')).map(r => r.dataset.block);
+  localStorage.setItem('randevu_section_order', JSON.stringify(order));
+}
+
+// ── Block editor ─────────────────────────────────────────────────────────────
+
+const _blockEditorTitles = {
+  hero: '✏️ Hero блок — Первый экран',
+  categories: '🍽️ Категории меню',
+  dishes: '🔥 Хиты продаж',
+  advantages: '✅ Преимущества',
+  about: '🏛️ О нас',
+  booking: '📅 Бронирование (форма)',
+  reviews: '⭐ Отзывы',
+  faq: '❓ FAQ',
+  promos: '🎁 Акции'
+};
+
+function openBlockEditor(section) {
+  document.querySelectorAll('#block-editor-body > [id^="editor-"]').forEach(el => el.style.display = 'none');
+  const titleEl = document.getElementById('block-editor-title');
+  if (titleEl) titleEl.textContent = _blockEditorTitles[section] || ('✏️ ' + section);
+  const editorEl = document.getElementById('editor-' + section);
+  if (editorEl) {
+    editorEl.style.display = '';
+    _loadBlockEditorData(section);
+  }
+}
+
+function _loadBlockEditorData(section) {
+  if (!window.DataStore) return;
+  if (section === 'hero') {
+    const hero = DataStore.getHero();
+    if (!hero) return;
+    document.getElementById('hero-editor-title').value = hero.title || '';
+    document.getElementById('hero-editor-subtitle').value = hero.subtitle || '';
+    document.getElementById('hero-editor-btn1-text').value = hero.btn1Text || '';
+    document.getElementById('hero-editor-btn1-url').value = hero.btn1Url || '';
+    document.getElementById('hero-editor-btn2-text').value = hero.btn2Text || '';
+    document.getElementById('hero-editor-btn2-url').value = hero.btn2Url || '';
+    document.getElementById('hero-editor-bg').value = hero.bgUrl || '';
+  } else if (section === 'advantages') {
+    const advs = DataStore.getAdvantages ? DataStore.getAdvantages() : [];
+    const container = document.getElementById('adv-items');
+    if (!container) return;
+    container.innerHTML = advs.map((adv, i) => `
+      <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px">
+        <p style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">Карточка ${i+1}</p>
+        <div class="form-row col2" style="margin-bottom:6px">
+          <div class="form-group" style="margin-bottom:0"><label>Иконка</label><input type="text" id="adv-icon-${i+1}" value="${adv.icon||''}"/></div>
+          <div class="form-group" style="margin-bottom:0"><label>Заголовок</label><input type="text" id="adv-title-${i+1}" value="${(adv.title||'').replace(/"/g,'&quot;')}"/></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0"><label>Описание</label><textarea id="adv-text-${i+1}" rows="2" style="resize:none;width:100%">${adv.text||''}</textarea></div>
+      </div>
+    `).join('');
+  } else if (section === 'about') {
+    const about = DataStore.getAbout ? DataStore.getAbout() : {};
+    document.getElementById('about-heading').value = about.heading || '';
+    document.getElementById('about-text').value = about.text || '';
+    document.getElementById('about-stat1-val').value = about.stat1Val || '';
+    document.getElementById('about-stat1-label').value = about.stat1Label || '';
+    document.getElementById('about-stat2-val').value = about.stat2Val || '';
+    document.getElementById('about-stat2-label').value = about.stat2Label || '';
+    document.getElementById('about-stat3-val').value = about.stat3Val || '';
+    document.getElementById('about-stat3-label').value = about.stat3Label || '';
+  } else if (section === 'booking') {
+    const bc = DataStore.getBookingContent ? DataStore.getBookingContent() : {};
+    document.getElementById('booking-editor-heading').value = bc.heading || '';
+    document.getElementById('booking-editor-subtitle').value = bc.subtitle || '';
+  }
+}
+
+function saveAdvantagesEditor() {
+  if (!window.DataStore || !DataStore.saveAdvantages) return;
+  const advs = [];
+  for (let i = 1; i <= 4; i++) {
+    const iconEl = document.getElementById('adv-icon-' + i);
+    const titleEl = document.getElementById('adv-title-' + i);
+    const textEl = document.getElementById('adv-text-' + i);
+    if (iconEl) advs.push({ icon: iconEl.value, title: titleEl ? titleEl.value : '', text: textEl ? textEl.value : '' });
+  }
+  DataStore.saveAdvantages(advs);
+  alert('Преимущества сохранены! Обновите страницу сайта.');
+}
+
+function saveAboutEditor() {
+  if (!window.DataStore || !DataStore.saveAbout) return;
+  DataStore.saveAbout({
+    heading: document.getElementById('about-heading').value,
+    text: document.getElementById('about-text').value,
+    stat1Val: document.getElementById('about-stat1-val').value,
+    stat1Label: document.getElementById('about-stat1-label').value,
+    stat2Val: document.getElementById('about-stat2-val').value,
+    stat2Label: document.getElementById('about-stat2-label').value,
+    stat3Val: document.getElementById('about-stat3-val').value,
+    stat3Label: document.getElementById('about-stat3-label').value
+  });
+  alert('Раздел «О нас» сохранён! Обновите страницу сайта.');
+}
+
+function saveBookingEditor() {
+  if (!window.DataStore || !DataStore.saveBookingContent) return;
+  DataStore.saveBookingContent({
+    heading: document.getElementById('booking-editor-heading').value,
+    subtitle: document.getElementById('booking-editor-subtitle').value
+  });
+  alert('Раздел «Бронирование» сохранён! Обновите страницу сайта.');
+}
+
+function renderReviews() {
+  if (!window.DataStore) return;
+  const reviews = DataStore.getReviews();
+  const statusFilter = getActiveStatus('reviews-filter-row');
+  
+  let filtered = reviews;
+  if (statusFilter !== 'all') {
+    if (statusFilter === 'approved') {
+      filtered = filtered.filter(r => r.status === 'approved' || r.status === 'active');
+    } else {
+      filtered = filtered.filter(r => r.status === statusFilter);
+    }
+  }
+  
+  const tbody = document.getElementById('reviewsTableBody');
+  if (tbody) {
+    filtered.sort((a, b) => b.id - a.id);
+    const scMap = {'pending':'badge-yellow','approved':'badge-green','active':'badge-green','hidden':'badge-red'};
+    const stMap = {'pending':'Ожидает','approved':'Одобрен','active':'Одобрен','hidden':'Скрыт'};
+    tbody.innerHTML = filtered.map(r => {
+      const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+      const sc = scMap[r.status] || 'badge-yellow';
+      const st = stMap[r.status] || r.status;
+      let actionHtml = '';
+      if (r.status === 'pending') {
+        actionHtml = `<button class="act-btn act-view" onclick="changeReviewStatus(${r.id},'approved')">Одобрить</button>`;
+      } else if (r.status === 'approved' || r.status === 'active') {
+        actionHtml = `<button class="act-btn act-del" onclick="changeReviewStatus(${r.id},'hidden')">Скрыть</button>`;
+      } else {
+        actionHtml = `<button class="act-btn act-view" onclick="changeReviewStatus(${r.id},'approved')">Одобрить</button>`;
+      }
+      return `<tr>
+        <td><b>${r.author}</b></td>
+        <td style="max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${r.text}">${r.text}</td>
+        <td style="color:var(--accent);font-size:14px">${stars}</td>
+        <td>${r.source||'Сайт'}</td>
+        <td>${r.date||'—'}</td>
+        <td><span class="badge ${sc}">${st}</span></td>
+        <td class="td-actions">${actionHtml}<button class="act-btn act-edit" onclick="editReview(${r.id})">Ред.</button><button class="act-btn act-del" onclick="deleteReview(${r.id})">Удал.</button></td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function changeReviewStatus(id, status) {
+  try {
+    const reviews = JSON.parse(localStorage.getItem('randevu_reviews') || '[]');
+    const idx = reviews.findIndex(r => r.id === parseInt(id));
+    if (idx >= 0) {
+      reviews[idx] = { ...reviews[idx], status, _synced: false };
+      localStorage.setItem('randevu_reviews', JSON.stringify(reviews));
+    }
+  } catch(e) { DataStore.updateReviewStatus(id, status); }
+  renderAll();
+}
+
+function deleteReview(id) {
+  if (confirm("Вы уверены, что хотите удалить этот отзыв?")) {
+    DataStore.deleteReview(id);
+    renderAll();
+  }
+}
+
+function renderFaqs() {
+  if (!window.DataStore) return;
+  const faqs = DataStore.getFaqs();
+  const tbody = document.getElementById('faqTableBody');
+  if (tbody) {
+    tbody.innerHTML = faqs.map(f => {
+      const statusBadge = f.isVisible !== false ? `<span class="badge badge-green">Активен</span>` : `<span class="badge badge-yellow">Скрыт</span>`;
+      return `<tr>
+        <td style="color:var(--muted)">⠿⠿</td>
+        <td><b>${f.question}</b></td>
+        <td style="max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${f.answer}">${f.answer}</td>
+        <td>${statusBadge}</td>
+        <td class="td-actions">
+          <button class="act-btn act-edit" onclick="editFaq(${f.id})">Ред.</button>
+          <button class="act-btn act-del" onclick="deleteFaq(${f.id})">Удал.</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function deleteFaq(id) {
+  if (confirm("Вы уверены, что хотите удалить этот вопрос?")) {
+    DataStore.deleteFaq(id);
+    renderAll();
+  }
+}
+
+function renderPromosAndCoupons() {
+  if (!window.DataStore) return;
+  const promos = DataStore.getPromos();
+  const coupons = DataStore.getCoupons();
+  
+  const grid = document.getElementById('promosGrid');
+  if (grid) {
+    grid.innerHTML = promos.map(p => `
+      <div class="card promo-card">
+        <div style="height:120px;background-size:cover;background-position:center;background-image:url('${p.image||'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400'}')"></div>
+        <div class="card-body">
+          <h4 style="margin:0 0 6px 0">${p.title}</h4>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 10px 0;min-height:40px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${p.description}</p>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Сроки: ${p.startDate||'—'} – ${p.endDate||'—'}</div>
+          <div class="flex" style="gap:8px">
+            <button class="tb-btn outline" style="flex:1;padding:6px;font-size:12px" onclick="editPromo(${p.id})">Ред.</button>
+            <button class="tb-btn outline" style="flex:1;padding:6px;font-size:12px;color:var(--red);border-color:var(--red)" onclick="deletePromo(${p.id})">Удалить</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  
+  const tbody = document.getElementById('couponsTableBody');
+  if (tbody) {
+    tbody.innerHTML = coupons.map(c => {
+      const typeText = c.type === 'percent' ? 'Процент (%)' : 'Фиксированная (₽)';
+      const statusBadge = c.isActive ? `<span class="badge badge-green">Активен</span>` : `<span class="badge badge-red">Неактивен</span>`;
+      return `<tr>
+        <td><b>${c.code}</b></td>
+        <td><b>${c.discount}${c.type==='percent'?'%':' ₽'}</b></td>
+        <td>${typeText}</td>
+        <td>${c.minOrder?c.minOrder+' ₽':'—'}</td>
+        <td>${c.usages||0} / ${c.limit||'∞'}</td>
+        <td>${c.expiry||'—'}</td>
+        <td>${statusBadge}</td>
+        <td class="td-actions">
+          <button class="act-btn act-edit" onclick="editCoupon('${c.code}')">Ред.</button>
+          <button class="act-btn act-del" onclick="deleteCoupon('${c.code}')">Удал.</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function deletePromo(id) {
+  if (confirm("Вы уверены, что хотите удалить эту акцию?")) {
+    DataStore.deletePromo(id);
+    renderAll();
+  }
+}
+
+function deleteCoupon(code) {
+  if (confirm(`Вы уверены, что хотите удалить промокод "${code}"?`)) {
+    DataStore.deleteCoupon(code);
+    renderAll();
+  }
+}
+
+function renderMedia() {
+  const grid = document.getElementById('mediaGrid');
+  if (!grid) return;
+  const files = [
+    {icon:'🍕', name:'pizza.webp'},{icon:'🍣', name:'rolls.webp'},{icon:'🥩', name:'bbq.webp'},
+    {icon:'🍔', name:'burger.webp'},{icon:'🍳', name:'breakfast.webp'},{icon:'🍰', name:'cake.webp'},
+    {icon:'🏠', name:'hall.webp'},{icon:'👨‍🍳', name:'chef.webp'},{icon:'🎉', name:'event.webp'},
+    {icon:'🌿', name:'fresh.webp'},{icon:'🛵', name:'delivery.webp'},{icon:'📍', name:'map.webp'}
+  ];
+  grid.innerHTML = files.map(f => `
+    <div style="border:1.5px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer" title="${f.name}">
+      <div style="height:80px;background:linear-gradient(135deg,#F2EDE8,#E8DDD5);display:flex;align-items:center;justify-content:center;font-size:28px">${f.icon}</div>
+      <div style="padding:6px 8px;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.name}</div>
+    </div>`).join('');
+}
+
+function renderBlog() {
+  if (!window.DataStore) return;
+  const blog = DataStore.getBlog();
+  const tbody = document.getElementById('blogTableBody');
+  if (tbody) {
+    tbody.innerHTML = blog.map(post => {
+      const statusBadge = post.status === 'Опубликована' ? `<span class="badge badge-green">Опубликована</span>` : `<span class="badge badge-yellow">Черновик</span>`;
+      return `<tr>
+        <td><b>${post.title}</b></td>
+        <td>${post.category}</td>
+        <td>${post.author||'Администратор'}</td>
+        <td>${post.date||'—'}</td>
+        <td>${statusBadge}</td>
+        <td class="td-actions">
+          <button class="act-btn act-edit" onclick="editBlog(${post.id})">Ред.</button>
+          <button class="act-btn act-del" onclick="deleteBlog(${post.id})">Удал.</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function deleteBlog(id) {
+  if (confirm("Вы уверены, что хотите удалить эту статью?")) {
+    DataStore.deleteBlogPost(id);
+    renderAll();
+  }
+}
+
+function renderSeo() {
+  if (!window.DataStore) return;
+  const seo = DataStore.getSeo();
+  
+  if (seo) {
+    document.getElementById('seo-title').value = seo.title || '';
+    document.getElementById('seo-desc').value = seo.desc || '';
+    document.getElementById('seo-slug').value = seo.slug || '';
+    document.getElementById('seo-canonical').value = seo.canonical || '';
+    document.getElementById('seo-robots').value = seo.robots || 'index, follow';
+    document.getElementById('seo-ogTitle').value = seo.ogTitle || '';
+    document.getElementById('seo-ogDesc').value = seo.ogDesc || '';
+    document.getElementById('seo-ogImage').value = seo.ogImage || '';
+    document.getElementById('seo-ogType').value = seo.ogType || 'website';
+    document.getElementById('seo-twitterCard').value = seo.twitterCard || 'summary_large_image';
+    
+    document.getElementById('seo-schemaLocalBusiness').checked = (seo.schemaLocalBusiness !== false);
+    document.getElementById('seo-schemaRestaurant').checked = (seo.schemaRestaurant !== false);
+    document.getElementById('seo-schemaMenu').checked = (seo.schemaMenu !== false);
+    document.getElementById('seo-schemaRating').checked = (seo.schemaRating !== false);
+    document.getElementById('seo-schemaFaq').checked = (seo.schemaFaq !== false);
+    document.getElementById('seo-schemaBreadcrumb').checked = (seo.schemaBreadcrumb !== false);
+    
+    updateSeoPreview();
+  }
+}
+
+function renderUsers() {
+  if (!window.DataStore) return;
+  const users = DataStore.getUsers();
+  const tbody = document.getElementById('usersTableBody');
+  if (tbody) {
+    tbody.innerHTML = users.map(u => {
+      const statusBadge = u.status === 'active' ? `<span class="badge badge-green">Активен</span>` : `<span class="badge badge-red">Заблокирован</span>`;
+      return `<tr>
+        <td><b>${u.name}</b></td>
+        <td>${u.email}</td>
+        <td><span class="badge badge-blue">${u.role}</span></td>
+        <td>${u.lastLogin||'Никогда'}</td>
+        <td>${statusBadge}</td>
+        <td class="td-actions">
+          <button class="act-btn act-edit" onclick="editUser('${u.email}')">Ред.</button>
+          <button class="act-btn act-del" onclick="deleteUser('${u.email}')">Удал.</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function deleteUser(email) {
+  if (email === 'admin@randevu05.ru') {
+    alert("Нельзя удалить главного администратора!");
+    return;
+  }
+  if (confirm(`Вы уверены, что хотите удалить пользователя "${email}"?`)) {
+    DataStore.deleteUser(email);
+    renderAll();
+  }
+}
+
+function updateSupabaseStatusBadge() {
+  const badge = document.getElementById('supabase-status-badge');
+  if (!badge) return;
+  if (!window.DataStore) return;
+  
+  const status = window.DataStore.getSyncStatus ? window.DataStore.getSyncStatus() : 'local';
+  if (status === 'connected') {
+    badge.textContent = 'Подключен к Supabase';
+    badge.style.background = '#DCFCE7';
+    badge.style.color = '#166534';
+  } else if (status === 'syncing') {
+    badge.textContent = 'Синхронизация...';
+    badge.style.background = '#FEF9C3';
+    badge.style.color = '#854D0E';
+  } else if (status === 'error') {
+    badge.textContent = 'Ошибка подключения';
+    badge.style.background = '#FEE2E2';
+    badge.style.color = '#991B1B';
+  } else {
+    badge.textContent = 'Локальный режим (localStorage)';
+    badge.style.background = '#F3F4F6';
+    badge.style.color = '#374151';
+  }
+}
+
+function renderSettings() {
+  if (!window.DataStore) return;
+  const settings = DataStore.getSettings();
+  
+  if (settings) {
+    document.getElementById('settings-brandName').value = settings.brandName || '';
+    document.getElementById('settings-address').value = settings.address || '';
+    document.getElementById('settings-phoneBooking').value = settings.phoneBooking || '';
+    document.getElementById('settings-phoneDelivery').value = settings.phoneDelivery || '';
+    document.getElementById('settings-email').value = settings.email || '';
+    document.getElementById('settings-workTimeRestaurantOpen').value = settings.workTimeRestaurantOpen || '';
+    document.getElementById('settings-workTimeRestaurantClose').value = settings.workTimeRestaurantClose || '';
+    document.getElementById('settings-workTimeDeliveryOpen').value = settings.workTimeDeliveryOpen || '';
+    document.getElementById('settings-workTimeDeliveryClose').value = settings.workTimeDeliveryClose || '';
+    document.getElementById('settings-workWeekends').checked = (settings.workWeekends !== false);
+    document.getElementById('settings-vkLink').value = settings.vkLink || '';
+    document.getElementById('settings-igLink').value = settings.igLink || '';
+    document.getElementById('settings-tgLink').value = settings.tgLink || '';
+    document.getElementById('settings-waPhone').value = settings.waPhone || '';
+    document.getElementById('settings-ymId').value = settings.ymId || '';
+    document.getElementById('settings-gaId').value = settings.gaId || '';
+    document.getElementById('settings-gtmId').value = settings.gtmId || '';
+    document.getElementById('settings-cookieAlert').checked = (settings.cookieAlert !== false);
+    document.getElementById('settings-supabaseUrl').value = settings.supabaseUrl || 'https://bbvmdjybpejhrlmrhbcr.supabase.co';
+    document.getElementById('settings-supabaseKey').value = settings.supabaseKey || '';
+    updateSupabaseStatusBadge();
+  }
+}
+
+function _updateBadges() {
+  if (!window.DataStore) return;
+  const orders = DataStore.getOrders();
+  const bookings = DataStore.getBookings();
+  const badgeOrders = document.getElementById('badge-orders-count');
+  if (badgeOrders) {
+    const n = orders.filter(o => o.status === 'new').length;
+    badgeOrders.textContent = n;
+    badgeOrders.style.display = n > 0 ? '' : 'none';
+  }
+  const badgeBookings = document.getElementById('badge-bookings-count');
+  if (badgeBookings) {
+    const n = bookings.filter(b => b.status === 'pending').length;
+    badgeBookings.textContent = n;
+    badgeBookings.style.display = n > 0 ? '' : 'none';
+  }
+}
+
+let _rafId = null;
+function renderAll() {
+  if (_rafId) return;
+  _rafId = requestAnimationFrame(() => {
+    _rafId = null;
+    if (!window.DataStore) return;
+    _updateBadges();
+    const activePage = document.querySelector('.page.active');
+    const pageId = activePage ? activePage.id.replace('page-', '') : 'dashboard';
+    switch (pageId) {
+      case 'dashboard': renderDashboard(); break;
+      case 'orders': renderOrders(); break;
+      case 'bookings': renderBookings(); break;
+      case 'menu': renderCategories(); renderAllDishes(); renderPopularDishes(); break;
+      case 'content': renderContentBlocks(); break;
+      case 'reviews': renderReviews(); break;
+      case 'faq': renderFaqs(); break;
+      case 'promos': renderPromosAndCoupons(); break;
+      case 'blog': renderBlog(); break;
+      case 'seo': renderSeo(); renderRedirects(); break;
+      case 'users': renderUsers(); break;
+      case 'settings': renderSettings(); break;
+      case 'media': renderMedia(); break;
+      case 'analytics': break;
+    }
+  });
+}
+
+// Edit Modal Functions
+function editDish(id) {
+  const dish = DataStore.getDishes().find(d => d.id === parseInt(id));
+  if (!dish) return;
+  document.getElementById('dish-id').value = dish.id;
+  document.getElementById('dish-name').value = dish.name;
+  document.getElementById('dish-category').value = dish.category;
+  document.getElementById('dish-description').value = dish.description || '';
+  document.getElementById('dish-price').value = dish.price;
+  document.getElementById('dish-discountPrice').value = dish.discountPrice || '';
+  document.getElementById('dish-weight').value = dish.weight || '';
+  document.getElementById('dish-calories').value = dish.calories || '';
+  document.getElementById('dish-tag').value = dish.tag || '—';
+  document.getElementById('dish-image').value = dish.image || '';
+  document.getElementById('dish-imageAlt').value = dish.imageAlt || '';
+  document.getElementById('dish-isVisible').checked = (dish.isVisible !== false);
+  openModal('modal-dish');
+}
+
+function editBooking(id) {
+  const booking = DataStore.getBookings().find(b => b.id === id);
+  if (!booking) return;
+  document.getElementById('booking-id').value = booking.id;
+  document.getElementById('booking-guestName').value = booking.guestName;
+  document.getElementById('booking-phone').value = booking.phone;
+  document.getElementById('booking-date').value = booking.date;
+  document.getElementById('booking-time').value = booking.time;
+  document.getElementById('booking-guestsCount').value = booking.guestsCount;
+  document.getElementById('booking-wishes').value = booking.wishes || '';
+  document.getElementById('booking-status').value = booking.status;
+  openModal('modal-booking');
+}
+
+function editCategory(name) {
+  const cat = DataStore.getCategories().find(c => c.name === name || c.id === name);
+  if (!cat) return;
+  document.getElementById('category-id-original').value = cat.name;
+  document.getElementById('category-name').value = cat.name;
+  document.getElementById('category-icon').value = cat.icon || '';
+  document.getElementById('category-id').value = cat.id || '';
+  openModal('modal-category');
+}
+
+function editFaq(id) {
+  const faq = DataStore.getFaqs().find(f => f.id === parseInt(id));
+  if (!faq) return;
+  document.getElementById('faq-id').value = faq.id;
+  document.getElementById('faq-question').value = faq.question;
+  document.getElementById('faq-answer').value = faq.answer;
+  document.getElementById('faq-isVisible').checked = (faq.isVisible !== false);
+  openModal('modal-faq');
+}
+
+function editReview(id) {
+  const review = DataStore.getReviews().find(r => r.id === parseInt(id));
+  if (!review) return;
+  document.getElementById('review-id').value = review.id;
+  document.getElementById('review-author').value = review.author;
+  document.getElementById('review-rating').value = review.rating;
+  document.getElementById('review-text').value = review.text;
+  document.getElementById('review-source').value = review.source || 'Сайт';
+  document.getElementById('review-date').value = review.date || '';
+  openModal('modal-review');
+}
+
+function editPromo(id) {
+  const promo = DataStore.getPromos().find(p => p.id === parseInt(id));
+  if (!promo) return;
+  document.getElementById('promo-id').value = promo.id;
+  document.getElementById('promo-title').value = promo.title;
+  document.getElementById('promo-description').value = promo.description;
+  document.getElementById('promo-startDate').value = promo.startDate || '';
+  document.getElementById('promo-endDate').value = promo.endDate || '';
+  document.getElementById('promo-image').value = promo.image || '';
+  openModal('modal-promo');
+}
+
+function editCoupon(code) {
+  const coupon = DataStore.getCoupons().find(c => c.code === code);
+  if (!coupon) return;
+  document.getElementById('coupon-code-original').value = coupon.code;
+  document.getElementById('coupon-code').value = coupon.code;
+  document.getElementById('coupon-discount').value = coupon.discount;
+  document.getElementById('coupon-type').value = coupon.type || 'percent';
+  document.getElementById('coupon-minOrder').value = coupon.minOrder || '';
+  document.getElementById('coupon-limit').value = coupon.limit || '';
+  document.getElementById('coupon-expiry').value = coupon.expiry || '';
+  document.getElementById('coupon-isActive').checked = (coupon.isActive !== false);
+  openModal('modal-coupon');
+}
+
+function editBlog(id) {
+  const post = DataStore.getBlog().find(p => p.id === parseInt(id));
+  if (!post) return;
+  document.getElementById('blog-id').value = post.id;
+  document.getElementById('blog-title').value = post.title;
+  document.getElementById('blog-slug').value = post.slug || '';
+  document.getElementById('blog-category').value = post.category || 'Новости';
+  document.getElementById('blog-description').value = post.description || '';
+  document.getElementById('blog-image').value = post.image || '';
+  document.getElementById('blog-seoTitle').value = post.seoTitle || '';
+  document.getElementById('blog-seoDesc').value = post.seoDesc || '';
+  document.getElementById('blog-status').value = post.status || 'Черновик';
+  openModal('modal-blog');
+}
+
+function editUser(email) {
+  const user = DataStore.getUsers().find(u => u.email === email);
+  if (!user) return;
+  document.getElementById('user-email-original').value = user.email;
+  document.getElementById('user-name').value = user.name;
+  document.getElementById('user-email').value = user.email;
+  document.getElementById('user-password').value = user.password || '';
+  document.getElementById('user-role').value = user.role || 'Менеджер';
+  openModal('modal-user');
+}
+
+function openAddModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  
+  modal.querySelectorAll('input[type="text"], input[type="number"], input[type="email"], input[type="tel"], input[type="date"], input[type="time"], textarea').forEach(el => {
+    el.value = '';
+  });
+  modal.querySelectorAll('select').forEach(el => {
+    el.selectedIndex = 0;
+  });
+  modal.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    el.checked = true;
+  });
+  modal.querySelectorAll('input[type="hidden"]').forEach(el => {
+    el.value = '';
+  });
+  
+  openModal(modalId);
+}
+
+// Modal Save Handlers
+function saveDishForm() {
+  const id = document.getElementById('dish-id').value;
+  const name = document.getElementById('dish-name').value.trim();
+  const category = document.getElementById('dish-category').value;
+  const description = document.getElementById('dish-description').value.trim();
+  const price = parseFloat(document.getElementById('dish-price').value) || 0;
+  const discountPriceVal = document.getElementById('dish-discountPrice').value;
+  const discountPrice = discountPriceVal ? parseFloat(discountPriceVal) : null;
+  const weight = document.getElementById('dish-weight').value.trim();
+  const calories = parseInt(document.getElementById('dish-calories').value) || null;
+  const tag = document.getElementById('dish-tag').value;
+  const image = document.getElementById('dish-image').value.trim();
+  const imageAlt = document.getElementById('dish-imageAlt').value.trim();
+  const isVisible = document.getElementById('dish-isVisible').checked;
+  
+  if (!name || price <= 0) {
+    alert("Пожалуйста, введите название и корректную цену!");
+    return;
+  }
+  
+  const dish = {
+    id: id ? parseInt(id) : undefined,
+    name,
+    category,
+    description,
+    price,
+    discountPrice,
+    weight,
+    calories,
+    tag,
+    image: image || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400",
+    imageAlt,
+    isVisible,
+    isHit: (tag === 'Хит'),
+    isNew: (tag === 'Новинка'),
+    isPromo: (tag === 'Акция')
+  };
+  
+  DataStore.saveDish(dish);
+  closeModal('modal-dish');
+  renderAll();
+}
+
+function saveBookingForm() {
+  const id = document.getElementById('booking-id').value;
+  const guestName = document.getElementById('booking-guestName').value.trim();
+  const phone = document.getElementById('booking-phone').value.trim();
+  const date = document.getElementById('booking-date').value;
+  const time = document.getElementById('booking-time').value;
+  const guestsCount = parseInt(document.getElementById('booking-guestsCount').value) || 1;
+  const wishes = document.getElementById('booking-wishes').value.trim();
+  const status = document.getElementById('booking-status').value;
+  
+  if (!guestName || !phone || !date || !time) {
+    alert("Пожалуйста, заполните имя, телефон, дату и время брони!");
+    return;
+  }
+  
+  const booking = {
+    id: id || undefined,
+    guestName,
+    phone,
+    date,
+    time,
+    guestsCount,
+    wishes,
+    status
+  };
+  
+  DataStore.saveBooking(booking);
+  closeModal('modal-booking');
+  renderAll();
+}
+
+function saveCategoryForm() {
+  const idOriginal = document.getElementById('category-id-original').value;
+  const name = document.getElementById('category-name').value.trim();
+  const icon = document.getElementById('category-icon').value.trim();
+  const id = document.getElementById('category-id').value.trim().toLowerCase().replace(/\s+/g, '_');
+  
+  if (!name) {
+    alert("Введите название категории!");
+    return;
+  }
+  
+  const cat = {
+    idOriginal: idOriginal || undefined,
+    name,
+    icon: icon || '🍽️',
+    id: id || name.toLowerCase().replace(/\s+/g, '_')
+  };
+  
+  if (idOriginal && idOriginal !== name) {
+    const dishes = DataStore.getDishes();
+    dishes.forEach(d => {
+      if (d.category === idOriginal) {
+        d.category = name;
+        DataStore.saveDish(d);
+      }
+    });
+  }
+  
+  DataStore.saveCategory(cat);
+  closeModal('modal-category');
+  renderAll();
+}
+
+function saveFaqForm() {
+  const id = document.getElementById('faq-id').value;
+  const question = document.getElementById('faq-question').value.trim();
+  const answer = document.getElementById('faq-answer').value.trim();
+  const isVisible = document.getElementById('faq-isVisible').checked;
+  
+  if (!question || !answer) {
+    alert("Заполните вопрос и ответ!");
+    return;
+  }
+  
+  const faq = {
+    id: id ? parseInt(id) : undefined,
+    question,
+    answer,
+    isVisible
+  };
+  
+  DataStore.saveFaq(faq);
+  closeModal('modal-faq');
+  renderAll();
+}
+
+function saveReviewForm() {
+  const id = document.getElementById('review-id').value;
+  const author = document.getElementById('review-author').value.trim();
+  const rating = parseInt(document.getElementById('review-rating').value) || 5;
+  const text = document.getElementById('review-text').value.trim();
+  const source = document.getElementById('review-source').value;
+  const date = document.getElementById('review-date').value || new Date().toISOString().split('T')[0];
+  
+  if (!author || !text) {
+    alert("Заполните автора и текст отзыва!");
+    return;
+  }
+  
+  const review = {
+    id: id ? parseInt(id) : undefined,
+    author,
+    avatar: author ? author.charAt(0).toUpperCase() : 'Г',
+    rating,
+    text,
+    source,
+    date
+  };
+  if (!id) review.status = 'pending'; // only set status for new reviews
+
+  DataStore.saveReview(review);
+  closeModal('modal-review');
+  renderAll();
+}
+
+function savePromoForm() {
+  const id = document.getElementById('promo-id').value;
+  const title = document.getElementById('promo-title').value.trim();
+  const description = document.getElementById('promo-description').value.trim();
+  const startDate = document.getElementById('promo-startDate').value;
+  const endDate = document.getElementById('promo-endDate').value;
+  const image = document.getElementById('promo-image').value.trim();
+  
+  if (!title || !description) {
+    alert("Заполните заголовок и описание акции!");
+    return;
+  }
+  
+  const promo = {
+    id: id ? parseInt(id) : undefined,
+    title,
+    description,
+    startDate,
+    endDate,
+    image: image || "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400"
+  };
+  
+  DataStore.savePromo(promo);
+  closeModal('modal-promo');
+  renderAll();
+}
+
+function saveCouponForm() {
+  const codeOriginal = document.getElementById('coupon-code-original').value;
+  const code = document.getElementById('coupon-code').value.trim().toUpperCase();
+  const discount = parseFloat(document.getElementById('coupon-discount').value) || 0;
+  const type = document.getElementById('coupon-type').value;
+  const minOrder = parseFloat(document.getElementById('coupon-minOrder').value) || null;
+  const limit = parseInt(document.getElementById('coupon-limit').value) || null;
+  const expiry = document.getElementById('coupon-expiry').value;
+  const isActive = document.getElementById('coupon-isActive').checked;
+  
+  if (!code || discount <= 0) {
+    alert("Заполните код и скидку промокода!");
+    return;
+  }
+  
+  const coupon = {
+    code,
+    discount,
+    type,
+    minOrder,
+    limit,
+    expiry,
+    isActive
+  };
+  
+  if (codeOriginal && codeOriginal !== code) {
+    DataStore.deleteCoupon(codeOriginal);
+  }
+  
+  DataStore.saveCoupon(coupon);
+  closeModal('modal-coupon');
+  renderAll();
+}
+
+function saveBlogForm() {
+  const id = document.getElementById('blog-id').value;
+  const title = document.getElementById('blog-title').value.trim();
+  const slug = document.getElementById('blog-slug').value.trim().toLowerCase().replace(/\s+/g, '-');
+  const category = document.getElementById('blog-category').value;
+  const description = document.getElementById('blog-description').value.trim();
+  const image = document.getElementById('blog-image').value.trim();
+  const seoTitle = document.getElementById('blog-seoTitle').value.trim();
+  const seoDesc = document.getElementById('blog-seoDesc').value.trim();
+  const status = document.getElementById('blog-status').value;
+  
+  if (!title || !description) {
+    alert("Заполните заголовок и описание статьи!");
+    return;
+  }
+  
+  const post = {
+    id: id ? parseInt(id) : undefined,
+    title,
+    slug: slug || title.toLowerCase().replace(/\s+/g, '-'),
+    category,
+    description,
+    image: image || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400",
+    seoTitle,
+    seoDesc,
+    status
+  };
+  
+  DataStore.saveBlogPost(post);
+  closeModal('modal-blog');
+  renderAll();
+}
+
+function saveUserForm() {
+  const emailOriginal = document.getElementById('user-email-original').value;
+  const name = document.getElementById('user-name').value.trim();
+  const email = document.getElementById('user-email').value.trim();
+  const password = document.getElementById('user-password').value.trim();
+  const role = document.getElementById('user-role').value;
+  
+  if (!name || !email) {
+    alert("Заполните имя и email пользователя!");
+    return;
+  }
+  
+  const user = {
+    emailOriginal: emailOriginal || undefined,
+    name,
+    email,
+    password: password || "randevu123",
+    role
+  };
+  
+  DataStore.saveUser(user);
+  closeModal('modal-user');
+  renderAll();
+}
+
+function saveSeoForm() {
+  const seo = {
+    title: document.getElementById('seo-title').value,
+    desc: document.getElementById('seo-desc').value,
+    slug: document.getElementById('seo-slug').value,
+    canonical: document.getElementById('seo-canonical').value,
+    robots: document.getElementById('seo-robots').value,
+    ogTitle: document.getElementById('seo-ogTitle').value,
+    ogDesc: document.getElementById('seo-ogDesc').value,
+    ogImage: document.getElementById('seo-ogImage').value,
+    ogType: document.getElementById('seo-ogType').value,
+    twitterCard: document.getElementById('seo-twitterCard').value,
+    schemaLocalBusiness: document.getElementById('seo-schemaLocalBusiness').checked,
+    schemaRestaurant: document.getElementById('seo-schemaRestaurant').checked,
+    schemaMenu: document.getElementById('seo-schemaMenu').checked,
+    schemaRating: document.getElementById('seo-schemaRating').checked,
+    schemaFaq: document.getElementById('seo-schemaFaq').checked,
+    schemaBreadcrumb: document.getElementById('seo-schemaBreadcrumb').checked
+  };
+  DataStore.saveSeo(seo);
+  alert('SEO настройки успешно сохранены!');
+  renderAll();
+}
+
+function saveSettingsForm() {
+  const settings = {
+    brandName: document.getElementById('settings-brandName').value,
+    address: document.getElementById('settings-address').value,
+    phoneBooking: document.getElementById('settings-phoneBooking').value,
+    phoneDelivery: document.getElementById('settings-phoneDelivery').value,
+    email: document.getElementById('settings-email').value,
+    workTimeRestaurantOpen: document.getElementById('settings-workTimeRestaurantOpen').value,
+    workTimeRestaurantClose: document.getElementById('settings-workTimeRestaurantClose').value,
+    workTimeDeliveryOpen: document.getElementById('settings-workTimeDeliveryOpen').value,
+    workTimeDeliveryClose: document.getElementById('settings-workTimeDeliveryClose').value,
+    workWeekends: document.getElementById('settings-workWeekends').checked,
+    vkLink: document.getElementById('settings-vkLink').value,
+    igLink: document.getElementById('settings-igLink').value,
+    tgLink: document.getElementById('settings-tgLink').value,
+    waPhone: document.getElementById('settings-waPhone').value,
+    ymId: document.getElementById('settings-ymId').value,
+    gaId: document.getElementById('settings-gaId').value,
+    gtmId: document.getElementById('settings-gtmId').value,
+    cookieAlert: document.getElementById('settings-cookieAlert').checked,
+    supabaseUrl: document.getElementById('settings-supabaseUrl').value.trim(),
+    supabaseKey: document.getElementById('settings-supabaseKey').value.trim()
+  };
+  DataStore.saveSettings(settings);
+  alert('Настройки сайта успешно сохранены!');
+  renderAll();
+}
+
+// Order detail modal custom support
+function openOrderModal(orderId) {
+  const order = DataStore.getOrders().find(o => o.id === parseInt(orderId));
+  if (!order) return;
+  
+  let modal = document.getElementById('modal-order');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.id = 'modal-order';
+    modal.innerHTML = `
+      <div class="modal">
+        <div class="modal-header"><h3>📦 Детали заказа #${orderId}</h3><button class="modal-close" onclick="closeModal('modal-order')">✕</button></div>
+        <div class="modal-body">
+          <input type="hidden" id="order-id"/>
+          <div class="form-row col2">
+            <div class="form-group"><label>Клиент</label><input type="text" id="order-clientName"/></div>
+            <div class="form-group"><label>Телефон</label><input type="tel" id="order-phone"/></div>
+          </div>
+          <div class="form-group"><label>Адрес доставки</label><input type="text" id="order-address"/></div>
+          <div class="form-group"><label>Состав заказа</label><textarea id="order-items-text" readonly style="background:var(--bg); min-height:80px; font-family:monospace;"></textarea></div>
+          <div class="form-row col3">
+            <div class="form-group"><label>Сумма (₽)</label><input type="number" id="order-total" readonly style="background:var(--bg); font-weight:bold;"/></div>
+            <div class="form-group"><label>Оплата</label><input type="text" id="order-paymentMethod"/></div>
+            <div class="form-group">
+              <label>Статус</label>
+              <select id="order-status">
+                <option value="new">Новый</option>
+                <option value="progress">В пути</option>
+                <option value="done">Доставлен</option>
+                <option value="cancel">Отменён</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="tb-btn outline" onclick="closeModal('modal-order')">Закрыть</button>
+          <button class="tb-btn" onclick="saveOrderForm()">💾 Сохранить</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal('modal-order'); });
+  }
+  
+  // Update title every open (modal is reused)
+  const modalTitle = modal.querySelector('.modal-header h3');
+  if (modalTitle) modalTitle.textContent = `📦 Детали заказа #${orderId}`;
+
+  document.getElementById('order-id').value = order.id;
+  document.getElementById('order-clientName').value = order.clientName;
+  document.getElementById('order-phone').value = order.phone;
+  document.getElementById('order-address').value = order.address || '—';
+
+  const itemsText = order.items.map(item => `${item.name} × ${item.quantity} (${item.price} ₽)`).join('\n');
+  document.getElementById('order-items-text').value = itemsText;
+  document.getElementById('order-total').value = order.total;
+  document.getElementById('order-paymentMethod').value = order.paymentMethod;
+  document.getElementById('order-status').value = order.status;
+
+  openModal('modal-order');
+}
+
+function saveOrderForm() {
+  const id = parseInt(document.getElementById('order-id').value);
+  const clientName = document.getElementById('order-clientName').value;
+  const phone = document.getElementById('order-phone').value;
+  const address = document.getElementById('order-address').value;
+  const paymentMethod = document.getElementById('order-paymentMethod').value;
+  const status = document.getElementById('order-status').value;
+
+  try {
+    const orders = JSON.parse(localStorage.getItem('randevu_orders') || '[]');
+    const idx = orders.findIndex(o => o.id === id);
+    if (idx >= 0) {
+      orders[idx] = { ...orders[idx], clientName, phone, address, paymentMethod, status, _synced: false };
+      localStorage.setItem('randevu_orders', JSON.stringify(orders));
+    } else {
+      DataStore.saveOrder({ id, clientName, phone, address, paymentMethod, status });
+    }
+  } catch(e) {
+    DataStore.saveOrder({ id, clientName, phone, address, paymentMethod, status });
+  }
+  closeModal('modal-order');
+  renderAll();
+}
+
+function exportOrdersToCSV() {
+  const orders = DataStore.getOrders();
+  let csv = '\uFEFF'; // UTF-8 BOM
+  csv += 'ID заказа;Дата;Время;Клиент;Телефон;Адрес;Состав заказа;Сумма;Оплата;Статус\r\n';
+  
+  orders.forEach(o => {
+    const itemsStr = o.items.map(item => `${item.name} x${item.quantity}`).join(', ');
+    const statusText = {
+      'new': 'Новый',
+      'progress': 'В пути',
+      'done': 'Доставлен',
+      'cancel': 'Отменён'
+    }[o.status] || o.status;
+    
+    const row = [
+      o.id,
+      o.date,
+      o.time,
+      o.clientName,
+      o.phone,
+      o.address || '—',
+      itemsStr,
+      o.total,
+      o.paymentMethod || '—',
+      statusText
+    ].map(val => {
+      let s = String(val).replace(/"/g, '""');
+      if (s.includes(';') || s.includes('\n') || s.includes('\r') || s.includes('"')) {
+        s = `"${s}"`;
+      }
+      return s;
+    }).join(';');
+    
+    csv += row + '\r\n';
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `orders_export_${new Date().toISOString().split('T')[0]}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// Global filter button listener
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',function(){
+  this.closest('.filter-row')?.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+  this.classList.add('active');
+  if (this.closest('#orders-filter-row')) {
+    renderOrders();
+  }
+  if (this.closest('#reviews-filter-row')) {
+    renderReviews();
+  }
+}));
+
+// Sidebar toggle for mobile
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.querySelector('.sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// Manual sync button
+function syncNow() {
+  const btn = document.getElementById('syncNowBtn');
+  if (btn) { btn.textContent = '⏳'; btn.disabled = true; }
+  if (window.DataStore && window.DataStore.triggerManualSync) {
+    window.DataStore.triggerManualSync();
+  }
+  renderAll();
+  if (btn) { setTimeout(() => { btn.textContent = '🔄'; btn.disabled = false; }, 400); }
+}
+
+// Close sidebar when nav item is clicked on mobile
+document.querySelectorAll('.sb-item').forEach(item => {
+  item.addEventListener('click', () => {
+    if (window.innerWidth <= 768) closeSidebar();
+  });
+});
+
+// Page initialization
+window.addEventListener('DOMContentLoaded', () => {
+  // Don't pre-set date filter — show all upcoming bookings by default
+  const dishSearch = document.getElementById('dish-search-input');
+  if (dishSearch) dishSearch.addEventListener('input', renderAllDishes);
+  
+  const dishFilter = document.getElementById('dish-category-filter');
+  if (dishFilter) dishFilter.addEventListener('change', renderAllDishes);
+  
+  const orderSearch = document.getElementById('orders-search-input');
+  if (orderSearch) orderSearch.addEventListener('input', renderOrders);
+  
+  const bookingDate = document.getElementById('bookings-date-filter');
+  if (bookingDate) bookingDate.addEventListener('change', renderBookings);
+  
+  const bookingStatus = document.getElementById('bookings-status-filter');
+  if (bookingStatus) bookingStatus.addEventListener('change', renderBookings);
+  
+  const exportBtn = document.getElementById('btn-orders-export');
+  if (exportBtn) exportBtn.addEventListener('click', exportOrdersToCSV);
+  
+  const heroSaveBtn = document.getElementById('hero-editor-save');
+  if (heroSaveBtn) {
+    heroSaveBtn.addEventListener('click', function() {
+      const hero = {
+        title: document.getElementById('hero-editor-title').value,
+        subtitle: document.getElementById('hero-editor-subtitle').value,
+        btn1Text: document.getElementById('hero-editor-btn1-text').value,
+        btn1Url: document.getElementById('hero-editor-btn1-url').value,
+        btn2Text: document.getElementById('hero-editor-btn2-text').value,
+        btn2Url: document.getElementById('hero-editor-btn2-url').value,
+        bgUrl: document.getElementById('hero-editor-bg').value
+      };
+      DataStore.saveHero(hero);
+      alert('Настройки Hero-блока сохранены!');
+      renderAll();
+    });
+  }
+
+  initVisibilityToggles();
+  _updateSoundBtn();
+  _checkNotifications(); // establish initial baseline counts
+
+  // Restore last active tab (persisted across page refresh)
+  const savedPage = sessionStorage.getItem('admin_active_page');
+  if (savedPage && document.getElementById('page-' + savedPage)) {
+    const navEl = document.querySelector(`.sb-item[onclick*="'${savedPage}'"]`);
+    showPage(savedPage, navEl);
+  } else {
+    renderAll();
+  }
+
+  // Periodic status update for Supabase sync
+  setInterval(updateSupabaseStatusBadge, 3000);
+});
+
+window.addEventListener('storage', () => {
+  _checkNotifications();
+  renderAll();
+  updateSupabaseStatusBadge();
+});
+// cross-tab storage sync (native event fires in other tabs)
+
+// ── Sound & Notification System ─────────────────────────────────────────────
+
+let _soundEnabled = localStorage.getItem('admin_sound_enabled') !== 'false';
+let _lastNewOrderIds = null;      // Set of IDs of known 'new' orders
+let _lastPendingBookingIds = null; // Set of IDs of known 'pending' bookings
+
+function toggleSound() {
+  _soundEnabled = !_soundEnabled;
+  localStorage.setItem('admin_sound_enabled', String(_soundEnabled));
+  _updateSoundBtn();
+  if (_soundEnabled) _playNotifSound('booking'); // preview sound
+}
+
+function _updateSoundBtn() {
+  const btn = document.getElementById('soundToggleBtn');
+  if (!btn) return;
+  const dot = btn.querySelector('.notif-dot');
+  btn.textContent = _soundEnabled ? '🔔' : '🔕';
+  if (dot) btn.appendChild(dot);
+  btn.title = _soundEnabled ? 'Звук включён — нажать для отключения' : 'Звук выключен — нажать для включения';
+  btn.style.opacity = _soundEnabled ? '1' : '0.55';
+}
+
+function _playNotifSound(type) {
+  if (!_soundEnabled) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (type === 'order') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.12);
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.24);
+      gain.gain.setValueAtTime(0.28, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, ctx.currentTime);
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
+      osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.3);
+      gain.gain.setValueAtTime(0.22, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+    }
+    const duration = type === 'order' ? 0.45 : 0.55;
+    ctx.resume().then(() => {
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + duration);
+      setTimeout(() => ctx.close(), (duration + 0.3) * 1000);
+    }).catch(() => {});
+  } catch(e) {}
+}
+
+function _showToast(text, type) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const toast = document.createElement('div');
+  toast.className = 'admin-toast admin-toast-' + type;
+  toast.innerHTML = `
+    <span class="toast-icon">${type === 'order' ? '🛵' : '📅'}</span>
+    <div class="toast-body">
+      <div class="toast-title">${type === 'order' ? 'Новый заказ!' : 'Новая бронь!'}</div>
+      <div class="toast-msg">${text}</div>
+    </div>
+    <button class="toast-close" onclick="this.closest('.admin-toast').remove()">✕</button>`;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('toast-show'));
+  setTimeout(() => {
+    toast.classList.remove('toast-show');
+    setTimeout(() => toast.remove(), 350);
+  }, 6000);
+}
+
+function _checkNotifications() {
+  if (!window.DataStore) return;
+  const orders = DataStore.getOrders();
+  const bookings = DataStore.getBookings();
+  const newOrders = orders.filter(o => o.status === 'new');
+  const pendingBookings = bookings.filter(b => b.status === 'pending');
+  const newOrderIds = new Set(newOrders.map(o => o.id));
+  const pendingBookingIds = new Set(pendingBookings.map(b => b.id));
+
+  if (_lastNewOrderIds !== null) {
+    const arrivedOrders = newOrders.filter(o => !_lastNewOrderIds.has(o.id));
+    if (arrivedOrders.length > 0) {
+      _playNotifSound('order');
+      arrivedOrders.forEach(o =>
+        _showToast(`#${o.id} — ${o.clientName}, ${o.total} ₽`, 'order')
+      );
+    }
+  }
+  if (_lastPendingBookingIds !== null) {
+    const arrivedBookings = pendingBookings.filter(b => !_lastPendingBookingIds.has(b.id));
+    if (arrivedBookings.length > 0) {
+      _playNotifSound('booking');
+      arrivedBookings.forEach(b =>
+        _showToast(`${b.guestName}, ${b.date} в ${b.time}, ${b.guestsCount} гостей`, 'booking')
+      );
+    }
+  }
+  _lastNewOrderIds = newOrderIds;
+  _lastPendingBookingIds = pendingBookingIds;
+}
+
+// Auto-refresh every 3 seconds (local render only — Supabase sync only on manual trigger)
+setInterval(() => { _checkNotifications(); renderAll(); }, 3000);
+</script>
+
+<!-- Toast notification container -->
+<div id="toast-container"></div>
+</body>
+</html>

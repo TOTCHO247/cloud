@@ -1,0 +1,1315 @@
+{
+  "profiles": [
+    {
+      "id": "4ca7ea02-95df-4a3d-a07e-136c9924bbe2",
+      "created_at": "2026-05-24T11:23:56.389Z",
+      "updated_at": "2026-05-24T11:23:56.389Z",
+      "email": "google@workspace.cloud",
+      "username": "google",
+      "full_name": "google",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+    },
+    {
+      "id": "35787569-65f8-4869-9fff-bdb9d066266a",
+      "created_at": "2026-05-24T11:33:28.375Z",
+      "updated_at": "2026-05-24T11:33:28.375Z",
+      "email": "github@workspace.cloud",
+      "username": "github",
+      "full_name": "github",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+    },
+    {
+      "id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "created_at": "2026-05-24T11:44:46.238Z",
+      "updated_at": "2026-05-24T11:44:46.238Z",
+      "email": "farxad250607@mail.ru",
+      "username": "farxad250607",
+      "full_name": "farxad250607",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+    },
+    {
+      "id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "created_at": "2026-05-24T11:44:57.691Z",
+      "updated_at": "2026-05-24T20:03:23.963Z",
+      "email": "amirfarzaliev01@gmail.com",
+      "username": "amirfarzaliev01",
+      "full_name": "TOTCHO",
+      "avatar_url": "https://www.carscoops.com/wp-content/uploads/2023/11/Dodge-Challenger-SRT-Demon-170-1_1a.jpg"
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "workspace-1",
+      "name": "Командный Хаб",
+      "slug": "team-hub",
+      "owner_id": "user-id-1",
+      "logo_url": null,
+      "created_at": "2026-05-24T11:23:56.351Z"
+    },
+    {
+      "id": "21192c37-1064-403d-a3ee-41e515a3af44",
+      "created_at": "2026-05-24T11:23:56.392Z",
+      "updated_at": "2026-05-24T11:23:56.392Z",
+      "name": "Рабочее пространство google",
+      "slug": "google-workspace",
+      "owner_id": "4ca7ea02-95df-4a3d-a07e-136c9924bbe2"
+    },
+    {
+      "id": "1b85ea5c-4061-46ad-bbf5-89a7dfa4d1c2",
+      "created_at": "2026-05-24T11:33:28.376Z",
+      "updated_at": "2026-05-24T11:33:28.376Z",
+      "name": "Рабочее пространство github",
+      "slug": "github-workspace",
+      "owner_id": "35787569-65f8-4869-9fff-bdb9d066266a"
+    },
+    {
+      "id": "135c6963-79c7-40a6-91b4-8bb2fe50fa97",
+      "created_at": "2026-05-24T11:44:46.240Z",
+      "updated_at": "2026-05-24T11:44:46.240Z",
+      "name": "Рабочее пространство farxad250607",
+      "slug": "farxad250607-workspace",
+      "owner_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69"
+    },
+    {
+      "id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "created_at": "2026-05-24T11:44:57.693Z",
+      "updated_at": "2026-05-24T12:32:16.417Z",
+      "name": "Serv",
+      "slug": "amirfarzaliev01-workspace",
+      "owner_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2"
+    }
+  ],
+  "workspace_members": [
+    {
+      "id": "dce79d9e-42c7-4f3b-bee7-70fe236d1a18",
+      "workspace_id": "21192c37-1064-403d-a3ee-41e515a3af44",
+      "user_id": "4ca7ea02-95df-4a3d-a07e-136c9924bbe2",
+      "role": "owner",
+      "joined_at": "2026-05-24T11:23:56.392Z"
+    },
+    {
+      "id": "002af8b6-6dd2-45c4-b25a-6eb5bf05e6a9",
+      "workspace_id": "1b85ea5c-4061-46ad-bbf5-89a7dfa4d1c2",
+      "user_id": "35787569-65f8-4869-9fff-bdb9d066266a",
+      "role": "owner",
+      "joined_at": "2026-05-24T11:33:28.377Z"
+    },
+    {
+      "id": "9ef22e7d-7f1f-4505-99aa-2a7036098235",
+      "workspace_id": "135c6963-79c7-40a6-91b4-8bb2fe50fa97",
+      "user_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "role": "owner",
+      "joined_at": "2026-05-24T11:44:46.240Z"
+    },
+    {
+      "id": "d5d8952e-dcc0-4263-8e9f-94a332e32b2b",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "role": "owner",
+      "joined_at": "2026-05-24T11:44:57.693Z"
+    },
+    {
+      "id": "efab0dc5-fcdf-4709-a030-7df9cec06f9c",
+      "created_at": "2026-05-24T12:07:01.276Z",
+      "updated_at": "2026-05-24T12:07:01.276Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "role": "member",
+      "joined_at": "2026-05-24T12:07:01.276Z"
+    }
+  ],
+  "folders": [
+    {
+      "id": "2bfce18b-1b66-469a-b129-9118594b3f0c",
+      "created_at": "2026-05-24T11:32:45.399Z",
+      "updated_at": "2026-05-24T11:32:45.399Z",
+      "name": "123",
+      "workspace_id": "21192c37-1064-403d-a3ee-41e515a3af44",
+      "parent_id": null,
+      "is_pinned": false
+    },
+    {
+      "id": "a4528618-e8cc-46a1-997d-0044097a6673",
+      "created_at": "2026-05-24T12:09:27.476Z",
+      "updated_at": "2026-05-24T12:09:27.476Z",
+      "name": "Прочее",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "parent_id": null,
+      "is_pinned": false
+    },
+    {
+      "id": "3039d042-0167-487b-9659-f53d873c945e",
+      "created_at": "2026-05-24T12:09:31.707Z",
+      "updated_at": "2026-05-24T12:09:31.707Z",
+      "name": "проект 1",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "parent_id": null,
+      "is_pinned": false
+    }
+  ],
+  "files": [
+    {
+      "id": "e186fe03-6917-4965-bb6a-38c226b2a5cf",
+      "created_at": "2026-05-24T11:33:02.551Z",
+      "updated_at": "2026-05-24T11:33:07.677Z",
+      "name": "Новый текстовый документ.txt",
+      "workspace_id": "21192c37-1064-403d-a3ee-41e515a3af44",
+      "folder_id": "2bfce18b-1b66-469a-b129-9118594b3f0c",
+      "size": 0,
+      "mime_type": "text/plain",
+      "storage_path": "21192c37-1064-403d-a3ee-41e515a3af44/1779622382064-________________________.txt",
+      "created_by": "4ca7ea02-95df-4a3d-a07e-136c9924bbe2",
+      "is_deleted": true
+    },
+    {
+      "id": "e68454d6-423f-4cb8-b0a0-5867e0b30283",
+      "created_at": "2026-05-24T12:08:03.531Z",
+      "updated_at": "2026-05-24T12:08:59.234Z",
+      "name": "Новый текстовый документ (2).txt",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "size": 0,
+      "mime_type": "text/plain",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779624483457-__________________________2_.txt",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "is_deleted": true
+    },
+    {
+      "id": "34214708-661e-43cb-b4a9-9535714aaf6d",
+      "created_at": "2026-05-24T12:08:03.595Z",
+      "updated_at": "2026-05-24T12:09:00.787Z",
+      "name": "Новый текстовый документ.txt",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "size": 0,
+      "mime_type": "text/plain",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779624483537-________________________.txt",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "is_deleted": true
+    },
+    {
+      "id": "6769cff7-76e4-45d7-8451-bbdc5341ea51",
+      "created_at": "2026-05-24T12:08:43.475Z",
+      "updated_at": "2026-05-24T12:08:57.612Z",
+      "name": "admin.html",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "size": 169668,
+      "mime_type": "text/html",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779624523428-admin.html",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "is_deleted": true
+    },
+    {
+      "id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "created_at": "2026-05-24T22:05:20.353Z",
+      "updated_at": "2026-05-24T22:07:40.992Z",
+      "name": "a.bat",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": "3039d042-0167-487b-9659-f53d873c945e",
+      "size": 0,
+      "mime_type": "text/plain",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779660320241-a.bat",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "is_public": false
+    }
+  ],
+  "documents": [
+    {
+      "id": "0969766d-16ed-49f7-8070-3a2444d86e9a",
+      "created_at": "2026-05-24T11:28:37.260Z",
+      "updated_at": "2026-05-24T11:44:45.320Z",
+      "title": "123",
+      "content": "",
+      "workspace_id": "21192c37-1064-403d-a3ee-41e515a3af44",
+      "folder_id": null
+    },
+    {
+      "id": "7422cebb-f149-4862-9a43-4d825dd39bbb",
+      "created_at": "2026-05-24T11:31:24.203Z",
+      "updated_at": "2026-05-24T11:32:11.836Z",
+      "title": "123",
+      "content": "# 123\n\nStart writing notes here...вфВв",
+      "workspace_id": "21192c37-1064-403d-a3ee-41e515a3af44",
+      "folder_id": null
+    },
+    {
+      "id": "499b2e8d-fcea-41fc-819b-08e7532c8f4a",
+      "created_at": "2026-05-24T11:45:41.168Z",
+      "updated_at": "2026-05-24T19:57:10.201Z",
+      "title": "123",
+      "content": "",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_favorite": false,
+      "is_deleted": true
+    },
+    {
+      "id": "b09b914e-9710-4130-bc45-2db9400e56aa",
+      "created_at": "2026-05-24T12:07:19.693Z",
+      "updated_at": "2026-05-24T19:57:18.044Z",
+      "title": "222",
+      "content": "",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_favorite": false,
+      "is_deleted": true
+    },
+    {
+      "id": "b32d0168-7986-469a-9ccc-e0167b68e60b",
+      "created_at": "2026-05-24T20:03:49.042Z",
+      "updated_at": "2026-05-24T20:03:51.654Z",
+      "title": "123",
+      "content": "# 123\n\nStart writing notes here...",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_deleted": true
+    },
+    {
+      "id": "dd38ba4f-3ec1-4031-8549-c8cd052ee144",
+      "created_at": "2026-05-24T20:05:32.505Z",
+      "updated_at": "2026-05-25T12:48:11.414Z",
+      "title": "123",
+      "content": "",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_favorite": false,
+      "is_deleted": true
+    },
+    {
+      "id": "74a41660-65c1-4ec7-8243-639f2f7b138c",
+      "created_at": "2026-05-24T20:29:28.885Z",
+      "updated_at": "2026-05-24T20:29:41.861Z",
+      "title": "123",
+      "content": "# 123\n\nStart writing notes here...",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_deleted": true
+    },
+    {
+      "id": "74d75c35-0a87-4906-b326-26ab85839cc0",
+      "created_at": "2026-05-24T21:09:44.404Z",
+      "updated_at": "2026-05-24T21:09:44.404Z",
+      "title": "333",
+      "content": "# 333\n\nStart writing notes here...",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null
+    },
+    {
+      "id": "975a12e6-19ca-49b5-98e7-c2d6aa8e59c5",
+      "created_at": "2026-05-25T12:46:15.809Z",
+      "updated_at": "2026-05-25T12:48:04.474Z",
+      "title": "Идеи",
+      "content": "Список идей пользователя:\\n1. ... (добавьте ваши идеи)",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_deleted": true
+    },
+    {
+      "id": "f9db55cb-7e73-4e0f-9101-e127cdfec2fc",
+      "created_at": "2026-05-25T12:46:58.541Z",
+      "updated_at": "2026-05-25T12:48:09.055Z",
+      "title": "Идеи",
+      "content": "Список идей пользователя:\\n1. Бизнес-идея №1: ... (нужно уточнить)\\n2. Бизнес-идея №2: ... (нужно уточнить)",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_deleted": true
+    },
+    {
+      "id": "b5168b7c-59c4-4b62-87d7-766636fbc0d2",
+      "created_at": "2026-05-25T12:47:41.618Z",
+      "updated_at": "2026-05-25T12:48:06.831Z",
+      "title": "Идеи",
+      "content": "Список идей пользователя:\\n1. Платформа для AI-ассистентов малого бизнеса — сервис, который помогает предпринимателям автоматизировать рутину: обработка заказов, ответы клиентам, аналитика продаж через ИИ. Популярность AI-решений растёт, а малый бизнес остро нуждается в доступных инструментах.\\n2. Персональный эко-консьерж — подписка на услуги по сокращению углеродного следа для домохозяйств: сортировка отходов, подбор экотоваров, мониторинг потребления энергии. В 2026 году экологичность станет обязательным трендом.",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_deleted": true
+    },
+    {
+      "id": "4de075ac-471a-418e-9be4-a674eb6f8fc6",
+      "created_at": "2026-05-25T12:50:26.186Z",
+      "updated_at": "2026-05-25T12:50:32.690Z",
+      "title": "Заметка от AI",
+      "content": "# Заметка от AI\n\nStart writing notes here...",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_deleted": true
+    },
+    {
+      "id": "06532f69-c540-4c26-8bdd-6e4218cca24e",
+      "created_at": "2026-05-25T12:51:05.501Z",
+      "updated_at": "2026-05-25T12:51:08.912Z",
+      "title": "Заметка от AI",
+      "content": "# Заметка от AI\n\nStart writing notes here...",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "is_deleted": true
+    }
+  ],
+  "comments": [
+    {
+      "id": "c52ee97f-e14e-430f-b009-5ed64369eead",
+      "created_at": "2026-05-24T12:10:01.235Z",
+      "updated_at": "2026-05-24T12:10:01.235Z",
+      "file_id": null,
+      "document_id": "499b2e8d-fcea-41fc-819b-08e7532c8f4a",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "content": "ало",
+      "x_position": null,
+      "y_position": null
+    },
+    {
+      "id": "599d6d19-6ccb-4d66-a9c6-a43d3d5ae83d",
+      "created_at": "2026-05-24T22:06:03.713Z",
+      "updated_at": "2026-05-24T22:06:03.713Z",
+      "file_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "document_id": null,
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "content": "1",
+      "x_position": null,
+      "y_position": null
+    },
+    {
+      "id": "8ef0e4b1-5676-4228-924b-c66f1e638c9a",
+      "created_at": "2026-05-24T22:08:01.931Z",
+      "updated_at": "2026-05-24T22:08:01.931Z",
+      "file_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "document_id": null,
+      "user_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "content": "сосал?",
+      "x_position": null,
+      "y_position": null
+    },
+    {
+      "id": "ace44f1b-9626-41d4-abca-09fe0cf9e1ec",
+      "created_at": "2026-05-25T12:49:10.600Z",
+      "updated_at": "2026-05-25T12:49:10.600Z",
+      "file_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "document_id": null,
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "content": "фывфыв",
+      "x_position": null,
+      "y_position": null
+    },
+    {
+      "id": "e7501b47-2a0b-4a14-84a3-35cf59e41023",
+      "created_at": "2026-05-25T12:49:14.002Z",
+      "updated_at": "2026-05-25T12:49:14.002Z",
+      "file_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "document_id": null,
+      "user_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "content": "ывф",
+      "x_position": null,
+      "y_position": null
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n1",
+      "user_id": "user-id-1",
+      "workspace_id": "workspace-1",
+      "type": "comment",
+      "title": "Новый комментарий",
+      "message": "Алексей оставил отзыв на файл landing_hero_preview.png",
+      "is_read": false,
+      "created_at": "2026-05-24T11:23:56.352Z"
+    }
+  ],
+  "activity_logs": [
+    {
+      "id": "5665f436-6105-4614-8c9f-9a4d7a8fa85e",
+      "created_at": "2026-05-24T11:33:07.689Z",
+      "updated_at": "2026-05-24T11:33:07.689Z",
+      "workspace_id": "21192c37-1064-403d-a3ee-41e515a3af44",
+      "user_id": "4ca7ea02-95df-4a3d-a07e-136c9924bbe2",
+      "action": "delete",
+      "entity_type": "file",
+      "entity_id": "e186fe03-6917-4965-bb6a-38c226b2a5cf",
+      "entity_name": "Новый текстовый документ.txt"
+    },
+    {
+      "id": "96250f63-b89b-4ad2-bd50-314d5d1aaf24",
+      "created_at": "2026-05-24T12:08:57.628Z",
+      "updated_at": "2026-05-24T12:08:57.628Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "delete",
+      "entity_type": "file",
+      "entity_id": "6769cff7-76e4-45d7-8451-bbdc5341ea51",
+      "entity_name": "admin.html"
+    },
+    {
+      "id": "9029a34e-2c83-4807-86dd-3993cc4a9e14",
+      "created_at": "2026-05-24T12:08:59.250Z",
+      "updated_at": "2026-05-24T12:08:59.250Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "delete",
+      "entity_type": "file",
+      "entity_id": "e68454d6-423f-4cb8-b0a0-5867e0b30283",
+      "entity_name": "Новый текстовый документ (2).txt"
+    },
+    {
+      "id": "4160d88f-7263-40ff-b730-8cf6f1906eea",
+      "created_at": "2026-05-24T12:09:00.799Z",
+      "updated_at": "2026-05-24T12:09:00.799Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "delete",
+      "entity_type": "file",
+      "entity_id": "34214708-661e-43cb-b4a9-9535714aaf6d",
+      "entity_name": "Новый текстовый документ.txt"
+    },
+    {
+      "id": "e4fda782-d039-4416-8433-bd31385d49a9",
+      "created_at": "2026-05-24T12:10:01.255Z",
+      "updated_at": "2026-05-24T12:10:01.255Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "comment",
+      "entity_type": "document",
+      "entity_id": "499b2e8d-fcea-41fc-819b-08e7532c8f4a",
+      "entity_name": "Document Edit"
+    },
+    {
+      "id": "67611893-7cbf-461f-8a52-9b7bd735fc5c",
+      "created_at": "2026-05-24T22:05:20.374Z",
+      "updated_at": "2026-05-24T22:05:20.374Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "upload",
+      "entity_type": "file",
+      "entity_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "entity_name": "a.bat"
+    },
+    {
+      "id": "56b71b81-21bd-4adc-a7d8-61e8f112d2ee",
+      "created_at": "2026-05-24T22:06:03.736Z",
+      "updated_at": "2026-05-24T22:06:03.737Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "comment",
+      "entity_type": "file",
+      "entity_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "entity_name": "File Review"
+    },
+    {
+      "id": "0bbb4c00-20eb-4f0b-8f3a-9ed42dab2d57",
+      "created_at": "2026-05-24T22:08:01.966Z",
+      "updated_at": "2026-05-24T22:08:01.966Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "action": "comment",
+      "entity_type": "file",
+      "entity_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "entity_name": "File Review"
+    },
+    {
+      "id": "5e80601e-9544-42b1-aabe-561e7e83d9bc",
+      "created_at": "2026-05-25T12:49:10.624Z",
+      "updated_at": "2026-05-25T12:49:10.624Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "comment",
+      "entity_type": "file",
+      "entity_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "entity_name": "File Review"
+    },
+    {
+      "id": "19ccdab4-50b7-4bcf-9084-d0f3e34a3df9",
+      "created_at": "2026-05-25T12:49:14.027Z",
+      "updated_at": "2026-05-25T12:49:14.027Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "action": "comment",
+      "entity_type": "file",
+      "entity_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
+      "entity_name": "File Review"
+    }
+  ],
+  "messages": [
+    {
+      "id": "0152ef56-ed41-42f5-8433-206adf58e956",
+      "created_at": "2026-05-24T11:46:26.912Z",
+      "updated_at": "2026-05-24T11:46:26.912Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "amirfarzaliev01",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "sad",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "47415cb1-aa3f-4f62-9417-21ea6de9ad37",
+      "created_at": "2026-05-24T11:46:31.801Z",
+      "updated_at": "2026-05-24T11:46:31.801Z",
+      "workspace_id": "135c6963-79c7-40a6-91b4-8bb2fe50fa97",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "jhj",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "6b259bc9-7ea6-4a42-9e12-3a3069313604",
+      "created_at": "2026-05-24T11:47:30.329Z",
+      "updated_at": "2026-05-24T11:47:30.329Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "amirfarzaliev01",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "973c66fe-2f61-4bed-8128-131e49245d08",
+      "created_at": "2026-05-24T12:07:42.862Z",
+      "updated_at": "2026-05-24T12:07:42.862Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фывфыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "b362607e-7963-499b-b67f-f579994afdb8",
+      "created_at": "2026-05-24T12:07:44.604Z",
+      "updated_at": "2026-05-24T12:07:44.604Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "привет",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "7ac071f6-ec9a-438e-a80b-a83ab76cf937",
+      "created_at": "2026-05-24T12:07:45.856Z",
+      "updated_at": "2026-05-24T12:07:45.856Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ывало",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "d10010d7-0e53-4614-822b-0e71a7c14b29",
+      "created_at": "2026-05-24T12:07:46.376Z",
+      "updated_at": "2026-05-24T12:07:46.376Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ыващл",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "e4d72ec7-1c38-4f40-a255-a7ff12bf9692",
+      "created_at": "2026-05-24T12:07:47.359Z",
+      "updated_at": "2026-05-24T12:07:47.359Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "дылвдал",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "957aea57-d153-40c2-9be6-0e7221c3a200",
+      "created_at": "2026-05-24T12:07:47.609Z",
+      "updated_at": "2026-05-24T12:07:47.609Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фывфыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "2d07717f-bdab-413c-bb37-0357618dc0ad",
+      "created_at": "2026-05-24T12:07:48.002Z",
+      "updated_at": "2026-05-24T12:07:48.002Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ыдвлад",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "7988a114-ec9d-4c95-8ec6-5155837dad0d",
+      "created_at": "2026-05-24T12:07:48.421Z",
+      "updated_at": "2026-05-24T12:07:48.421Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ывдал",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "dd27134c-f0e7-4ba1-9ccf-5191c22bb1e0",
+      "created_at": "2026-05-24T12:07:48.856Z",
+      "updated_at": "2026-05-24T12:07:48.856Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "21fb18a9-2988-4e7a-8070-832319bcdf12",
+      "created_at": "2026-05-24T12:07:49.010Z",
+      "updated_at": "2026-05-24T12:07:49.010Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ывдалдлыва",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "cf07fd60-8f4a-4b81-a5b0-05dec0cf1522",
+      "created_at": "2026-05-24T12:07:49.032Z",
+      "updated_at": "2026-05-24T12:07:49.032Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "ef290c53-2433-45bb-90bb-bf1514432f7f",
+      "created_at": "2026-05-24T12:07:49.187Z",
+      "updated_at": "2026-05-24T12:07:49.187Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "74ca4f10-125f-44d2-95ef-953095ae9d72",
+      "created_at": "2026-05-24T12:07:49.326Z",
+      "updated_at": "2026-05-24T12:07:49.326Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "вфы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "e6ee6a83-19c2-41f0-86f0-41a31e2f3f43",
+      "created_at": "2026-05-24T12:07:49.458Z",
+      "updated_at": "2026-05-24T12:07:49.458Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "вфы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "3ccddf46-3011-4ef7-87e6-50b768fec510",
+      "created_at": "2026-05-24T12:07:49.599Z",
+      "updated_at": "2026-05-24T12:07:49.599Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "вфы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "7b7e9c5c-bf24-49ee-b3ce-8855836285aa",
+      "created_at": "2026-05-24T12:07:49.698Z",
+      "updated_at": "2026-05-24T12:07:49.698Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "дылвадлывдалыва",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "5dac26ab-7405-4ce6-a2dc-c1fe342f0e63",
+      "created_at": "2026-05-24T12:07:49.743Z",
+      "updated_at": "2026-05-24T12:07:49.743Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "вфы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "6bc2281e-3143-46de-87df-189cac1c6362",
+      "created_at": "2026-05-24T12:07:49.873Z",
+      "updated_at": "2026-05-24T12:07:49.873Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ывад",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "a1b393bf-a3a6-4951-959f-d625b369c4f3",
+      "created_at": "2026-05-24T12:07:49.915Z",
+      "updated_at": "2026-05-24T12:07:49.915Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "вфы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "03185988-6f48-402b-aa56-a3328168561d",
+      "created_at": "2026-05-24T12:07:50.025Z",
+      "updated_at": "2026-05-24T12:07:50.025Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ывлад",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "b9ff8f54-8ad3-49b4-9bbf-e118320caacf",
+      "created_at": "2026-05-24T12:07:50.049Z",
+      "updated_at": "2026-05-24T12:07:50.049Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "в",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "3588cb6b-d037-4b0f-ab15-365aa6cb69f7",
+      "created_at": "2026-05-24T12:07:50.202Z",
+      "updated_at": "2026-05-24T12:07:50.202Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "29127404-68d3-4aa2-8098-a9ca50c0892d",
+      "created_at": "2026-05-24T12:07:50.217Z",
+      "updated_at": "2026-05-24T12:07:50.217Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "вылавы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "f0297327-ed09-4bed-93b6-767973975635",
+      "created_at": "2026-05-24T12:07:50.339Z",
+      "updated_at": "2026-05-24T12:07:50.339Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "912793d9-1f04-47a7-8195-a4a1a8a98711",
+      "created_at": "2026-05-24T12:07:50.364Z",
+      "updated_at": "2026-05-24T12:07:50.364Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "длавы",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "94ee9cc0-d73b-4d94-9ffc-37e88d4ad2e6",
+      "created_at": "2026-05-24T12:07:50.475Z",
+      "updated_at": "2026-05-24T12:07:50.475Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "73b23885-d0d6-4bed-ad4f-696d1d98fead",
+      "created_at": "2026-05-24T12:07:50.486Z",
+      "updated_at": "2026-05-24T12:07:50.486Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "алыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "923ee503-976a-4701-bd89-8cbbcc3cc016",
+      "created_at": "2026-05-24T12:07:50.614Z",
+      "updated_at": "2026-05-24T12:07:50.614Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "аывл",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "96d5d90a-46ef-4b10-9cf1-bd2ae66fb5d7",
+      "created_at": "2026-05-24T12:07:50.626Z",
+      "updated_at": "2026-05-24T12:07:50.626Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "9b0b3754-d78a-428d-8556-3b25df8f1e3c",
+      "created_at": "2026-05-24T12:07:50.755Z",
+      "updated_at": "2026-05-24T12:07:50.755Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "2a735640-6366-498e-a09d-a6c32653b040",
+      "created_at": "2026-05-24T12:07:50.765Z",
+      "updated_at": "2026-05-24T12:07:50.765Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "алыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "b932f433-7162-403f-b6de-699b4d275fb4",
+      "created_at": "2026-05-24T12:07:50.893Z",
+      "updated_at": "2026-05-24T12:07:50.893Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "аыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "40fc3ea1-0fbf-4258-a580-7a5e6ea5a7a0",
+      "created_at": "2026-05-24T12:07:50.911Z",
+      "updated_at": "2026-05-24T12:07:50.911Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "фыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "2476594e-6a1e-4b44-8fc9-3ea282116900",
+      "created_at": "2026-05-24T20:45:04.914Z",
+      "updated_at": "2026-05-24T20:45:04.914Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "sk-ae68bdb5ba204d46b90e15e4f2815b40",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "d077e5a0-2dda-406a-bbf7-5de09d7cc7a5",
+      "created_at": "2026-05-24T21:44:27.318Z",
+      "updated_at": "2026-05-24T21:44:27.319Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "Drag-and-drop перемещение файлов между папками прямо в интерфейсе",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "75230e23-5469-44b0-8fb6-37f5f4374101",
+      "created_at": "2026-05-24T21:53:13.193Z",
+      "updated_at": "2026-05-24T21:53:13.193Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "  Ты разрабатываешь \"Team Cloud Workspace\" — современную локальную рабочую среду для команды.   Сайт запущен на Next.js 16 App Router + Turbopack, Tailwind CSS, Geist font, TypeScript.   БД и файлы хранятся локально на Диске D. Авторизация через cookie сессии.    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   СТЕК   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   - Next.js 16 (App Router, Turbopack)   - TypeScript   - Tailwind CSS + Geist font   - Локальная БД (Диск D)   - Cookie sessions (авторизация)   - DeepSeek API (deepseek-chat) — AI ассистент, уже подключён как чат    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ДИЗАЙН-СИСТЕМА   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   - Тёмная тема по умолчанию: bg-[#08090a], text-zinc-50   - Светлая тема: class=\"light-theme\" на html   - Акцентный цвет: violet-400 / violet-600 / fuchsia-400 / fuchsia-600   - Градиенты: from-violet-400 via-fuchsia-400 to-pink-500   - Карточки: glass-panel, border border-white/10, rounded-2xl   - Фон: радиальные glow эффекты top-left и bottom-right   - Кнопки: px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600   - Иконки: lucide-react    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ТЕКУЩАЯ СТРУКТУРА САЙТА   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    ЛЕНДИНГ (/)   - Header: лого \"Team Cloud Workspace\" (cloud icon + violet), nav: Функции / Технологии / Исходный код, toggle темы,   кнопка \"Войти\" → /auth   - Hero: badge \"Полностью локальная работа и база данных на Диске D\", заголовок, subtitle, кнопки \"Войти в систему\" и   \"Изучить возможности\"   - Demo-превью: анимированные мультиплеерные курсоры (алексей_дизайнер, сара_разработчик), файловый менеджер с 3   файлами, прогресс-бар загрузки   - Sidebar в превью: Командный Хаб, Дашборд, Проводник файлов, Заметки и документы, Общие ссылки, Журнал активности   - Features (#features): 4 карточки — Курсоры участников, Быстрая загрузка файлов, Совместные заметки, Структурирование    папок   - Tech (#tech): Next.js 16, Локальная БД, Cookies, GitHub   - Footer: © 2026 Team Cloud Workspace    АВТОРИЗАЦИЯ (/auth)   - Cookie-based сессии    ДАШБОРД (внутри, после логина)   - Разделы: Дашборд, Проводник файлов, Заметки и документы, Общие ссылки, Журнал активности    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ЧТО УЖЕ РЕАЛИЗОВАНО   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ✅  Лендинг с анимациями   ✅  Переключатель тёмной/светлой темы   ✅  Авторизация через cookies   ✅  Файловый менеджер (drag-and-drop, сохранение на Диск D)   ✅  Структура папок (вложенность, избранное, корзина)   ✅  Совместные заметки и документы   ✅  Мультиплеерные курсоры в реальном времени   ✅  Журнал активности   ✅  DeepSeek AI чат (отвечает на вопросы)   ✅  Obsidian интеграция (сохранение заметок в vault на Диске D)    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ЧТО НУЖНО РЕАЛИЗОВАТЬ (план)   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    1. AI АГЕНТ (DeepSeek → из чата в агента с инструментами)      DeepSeek должен уметь вызывать tools через function calling:      - search_web(query) — поиск через DuckDuckGo Instant Answer API или duck-duck-scrape      - create_news_post(title, summary, source_url, tags) — добавить в раздел AI News      - save_to_obsidian(filename, content, folder) — запись .md файла в vault      - create_task(title, description, priority) — создать задачу в воркспейсе      - navigate(path) — команда фронтенду перейти на страницу (через SSE или router.push)       Агентный loop: вызываем DeepSeek → он возвращает tool_calls → выполняем tools →      результат обратно в DeepSeek → повторяем до финального ответа без tool_calls.    2. AI NEWS РАЗДЕЛ (/news или вкладка в дашборде)      - Страница со списком AI новостей      - Карточки: заголовок, summary, источник, теги, дата      - Новости добавляет агент автоматически по cron      - Сохраняется в локальную БД + Obsidian (папка AI-News/YYYY-MM-DD.md)    3. CRON ПЛАНИРОВЩИК (вкладка в дашборде)      - UI: название задачи, выбор расписания (пресеты + кастом cron string), промпт для агента      - Пресеты: каждый день в 9:00, каждый час, каждое утро, каждое воскресенье      - Backend: node-cron, хранение jobs в БД, активация/деактивация      - При срабатывании cron → создаётся sub-agent с заданным промптом → выполняет tools      - Лог выполнения каждого cron run виден в UI    4. ДОПОЛНИТЕЛЬНО (по желанию)      - DuckDuckGo Instant Answer виджет в поиске по сайту      - Telegram Bot уведомления (node-telegram-bot-api)      - Глобальный поиск Ctrl+K (локальные файлы + web search)      - Stats секция на лендинге      - Мобильное меню (hamburger) для header    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   DEEPSEEK_API_KEY=sk-...        (deepseek-chat модель, OpenAI-совместимый API)   OBSIDIAN_VAULT_PATH=D:/...     (путь до Obsidian vault)    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ПРАВИЛА РАЗРАБОТКИ   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   - Весь UI текст на русском языке   - Придерживаться дизайн-системы: violet/fuchsia акценты, тёмный фон, glass-panel карточки   - Не трогать существующие компоненты без необходимости   - Хранить всё локально (Диск D), не использовать внешние облака   - Новые API роуты: /api/agent/run, /api/cron, /api/news, /api/search   - Пакеты для установки: node-cron, duck-duck-scrape (уже есть: openai-совместимый fetch)    ---   Этот промпт даёт Claude полный контекст: что есть, что нужно сделать, стек, дизайн и правила. Можешь вставить его в   начало нового чата и сразу продолжать с того места.",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "e80529c2-c3d3-470e-be64-0ecfdee2bbe7",
+      "created_at": "2026-05-24T22:07:25.009Z",
+      "updated_at": "2026-05-24T22:07:25.009Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "sender_name": "farxad250607",
+      "sender_avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+      "content": "ии который у нас есть на сайте на базе deepseek v4-pro я хочу что бы был агентом который может в реальном времени во первых сохранять чаты определенного пользователя у себя что бы помнить о чем шла речь и еще хочу что бы на сайте был cron что бы давать задачи иишке как ии агенту который сможет интегрировать полностью с сайтом к примеру создай еще под Общие  ссылки раздел Новости где ии мы поставим сами Cron искать новости последнии связанные с ии и сохранять их туда в новости к примеру каждое 5 утра и поиск что бы он делал с помощью duckduck go search а еще если я попрошу создать его заметку или что то в этом роде что бы  я увидел как он двигает курсор создает заметку и начинается петать в реальном времени даже можно сделать ему виртуальный курсор когда он будет включаться что бы мы видели что он делает а еще что бы у него была возможность создавать субагентов своих для того что бы они занимались своими задачами",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    },
+    {
+      "id": "c632c54d-c4f1-4a18-a409-d2dd0f0b4d71",
+      "created_at": "2026-05-25T14:25:32.590Z",
+      "updated_at": "2026-05-25T14:25:32.590Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "sender_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "sender_name": "TOTCHO",
+      "sender_avatar": "https://www.carscoops.com/wp-content/uploads/2023/11/Dodge-Challenger-SRT-Demon-170-1_1a.jpg",
+      "content": "вфыв",
+      "file_url": null,
+      "file_name": null,
+      "file_type": null
+    }
+  ],
+  "kanban_columns": [
+    {
+      "id": "7194b1d9-0d6c-46a1-b13c-1ca2f575a8c4",
+      "created_at": "2026-05-24T19:49:51.583Z",
+      "updated_at": "2026-05-24T19:49:51.583Z",
+      "name": "Задачи и цели",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "position": 0,
+      "color": "#6366f1"
+    },
+    {
+      "id": "5e02ea0d-3b75-4436-b834-27a854604110",
+      "created_at": "2026-05-24T19:49:56.675Z",
+      "updated_at": "2026-05-24T19:49:56.675Z",
+      "name": "В процессе",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "position": 1,
+      "color": "#ec4899"
+    },
+    {
+      "id": "5e35e89e-0cce-420a-9240-e4be9d0e6bbf",
+      "created_at": "2026-05-24T19:50:07.896Z",
+      "updated_at": "2026-05-24T19:50:07.896Z",
+      "name": "Завершено",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "position": 2,
+      "color": "#f59e0b"
+    }
+  ],
+  "kanban_cards": [
+    {
+      "id": "92b07ff5-d8df-41d0-8f6e-07562d063761",
+      "created_at": "2026-05-24T19:50:32.911Z",
+      "updated_at": "2026-05-25T14:30:35.668Z",
+      "title": "Заработать 1млрд$",
+      "description": "до 2030г.",
+      "column_id": "5e02ea0d-3b75-4436-b834-27a854604110",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "position": 1,
+      "priority": "high",
+      "assigned_to": "Всем",
+      "due_date": "",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2"
+    },
+    {
+      "id": "e7ea6caa-bf10-4fde-8998-9d9987cb8e3a",
+      "created_at": "2026-05-25T12:55:06.131Z",
+      "updated_at": "2026-05-25T13:03:21.239Z",
+      "title": "найти клиентов для продаж",
+      "description": "Необходимо найти потенциальных клиентов для активных продаж",
+      "column_id": "7194b1d9-0d6c-46a1-b13c-1ca2f575a8c4",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "position": 0,
+      "priority": "medium",
+      "assigned_to": "Команда",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "due_date": ""
+    },
+    {
+      "id": "e2621f1b-44ab-428a-8a8f-4be30a4cdec7",
+      "created_at": "2026-05-25T13:03:44.181Z",
+      "updated_at": "2026-05-25T13:03:44.181Z",
+      "title": "довести сайт до идела",
+      "description": "",
+      "column_id": "5e02ea0d-3b75-4436-b834-27a854604110",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "position": 1,
+      "priority": "medium",
+      "assigned_to": "Команда",
+      "due_date": "",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2"
+    }
+  ],
+  "clients": [
+    {
+      "id": "fa0a75ac-413d-4574-ae37-9bea77acc3c5",
+      "created_at": "2026-05-24T20:08:51.835Z",
+      "updated_at": "2026-05-24T20:08:51.835Z",
+      "name": "Амиров Амир",
+      "email": "cdasd@gmail.com",
+      "phone": "+7 9287778899",
+      "company": "ООО молодняк",
+      "status": "client",
+      "notes": "сайт молодняк туда сюда +500к",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2"
+    }
+  ],
+  "cron_jobs": [
+    {
+      "id": "mpl76stzeb3pr5um799",
+      "name": "📰 Новости ИИ (5:00 утра)",
+      "description": "Автоматический сбор последних новостей об ИИ через DuckDuckGo и Hacker News каждый день в 5:00",
+      "prompt": "Собери и сохрани последние новости об искусственном интеллекте, машинном обучении и технологиях. Используй Hacker News и DuckDuckGo.",
+      "schedule": "daily",
+      "workspace_id": "default",
+      "created_by": "system",
+      "enabled": true,
+      "last_run": null,
+      "last_result": null,
+      "next_run": "2026-05-26T06:00:00.000Z",
+      "created_at": "2026-05-25T12:43:52.823Z",
+      "run_count": 0
+    }
+  ],
+  "ai_news": [
+    {
+      "id": "1779713042991",
+      "fetched_at": "2026-05-25T12:44:02.991Z",
+      "items": [
+        {
+          "id": "48265206",
+          "title": "Magnifica Humanitas (Encyclical Letter)",
+          "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+          "source": "www.vatican.va",
+          "score": 217,
+          "comments": 59,
+          "category": "tech"
+        },
+        {
+          "id": "48266051",
+          "title": "Search engines alternatives now that Google isn't Google anymore",
+          "url": "https://techcrunch.com/2026/05/21/six-search-engines-worth-trying-now-that-google-isnt-really-google-anymore/",
+          "source": "techcrunch.com",
+          "score": 14,
+          "comments": 4,
+          "category": "tech"
+        },
+        {
+          "id": "48265745",
+          "title": "GPT Guesses Between 1 and 100",
+          "url": "https://github.com/exmergo/research-chatgpt-guesses-between-1-and-100",
+          "source": "github.com",
+          "score": 35,
+          "comments": 15,
+          "category": "ai"
+        },
+        {
+          "id": "48265056",
+          "title": "IBM Spins Off the First Pure-Play Quantum Chip Foundry",
+          "url": "https://futurumgroup.com/insights/2-billion-chips-act-investment-in-quantum-bets-on-ibms-300mm-superconducting-silicon/",
+          "source": "futurumgroup.com",
+          "score": 32,
+          "comments": 3,
+          "category": "tech"
+        },
+        {
+          "id": "48243666",
+          "title": "Didgeridoo playing as alternative treatment for obstructive sleep apnoea (2006)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1360393/",
+          "source": "pmc.ncbi.nlm.nih.gov",
+          "score": 174,
+          "comments": 75,
+          "category": "tech"
+        },
+        {
+          "id": "48265876",
+          "title": "Leave Me Behind",
+          "url": "http://androidessence.com/leave-me-behind/",
+          "source": "androidessence.com",
+          "score": 3,
+          "comments": 0,
+          "category": "tech"
+        },
+        {
+          "id": "48258015",
+          "title": "Show HN: Audiomass – a free, open-source multitrack audio editor for the web",
+          "url": "https://audiomass.co/?multitrack=1",
+          "source": "audiomass.co",
+          "score": 409,
+          "comments": 87,
+          "category": "tech"
+        },
+        {
+          "id": "48264635",
+          "title": "Show HN: Geomatic – a command-driven geometry studio enabled with autodiff",
+          "url": "https://www.tinyvolt.com/geomatic",
+          "source": "www.tinyvolt.com",
+          "score": 33,
+          "comments": 8,
+          "category": "tech"
+        },
+        {
+          "id": "48256953",
+          "title": "DeepSeek reasonix, DeepSeek native coding agent with high caching and low cost",
+          "url": "https://esengine.github.io/DeepSeek-Reasonix/",
+          "source": "esengine.github.io",
+          "score": 601,
+          "comments": 250,
+          "category": "ai"
+        },
+        {
+          "id": "48236816",
+          "title": "AI errno(2) values",
+          "url": "https://www.netmeister.org/blog/ai-errno.html",
+          "source": "www.netmeister.org",
+          "score": 25,
+          "comments": 5,
+          "category": "ai"
+        }
+      ],
+      "ai_summary": "Вот дайджест ключевых технологических трендов на основе топовых новостей:\n\n**Главное:** Индустрия переживает тектонический сдвиг: IBM создаёт первый чистый фаундри для квантовых чипов, а поисковые системы активно ищут альтернативы ушедшему в небытие «старому Google». Для разработчиков особенно интересны два открытых проекта — **Audiomass** (многодорожечный аудиоредактор прямо в браузере) и **Geomatic** (геометрическая студия с автоматическим дифференцированием), которые демонстрируют зрелость веб-инструментов для сложных креативных и инженерных задач. Также примечательно, что ИИ (GPT) всё ещё учится угадывать числа от 1 до 100, а медицина обращается к диджериду как к неожиданному средству от апноэ — тренд на low-tech решения в high-tech мире. Команде разработчиков стоит присмотреться к квантовым чипам (новый хардверный бэкенд) и к открытым веб-редакторам (ускорение прототипирования без установки софта)."
+    }
+  ],
+  "agent_memory": [
+    {
+      "user_id": "dfb51bf9-595a-4bb5-aad6-4557a7b3af69",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Проанализируй тренды 2025 и распиши в заметках под названием Идеи",
+          "timestamp": "2026-05-25T12:49:31.480Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Понял, поиск не дал результатов, но я обладаю встроенными знаниями о трендах 2025 года (актуальных на момент моей тренировки). Я уже создал для вас заметку **«Идеи на основе трендов 2025»** — она сохранена в вашем рабочем пространстве.\n\nНиже — развёрнутый анализ и ключевые идеи из этой заметки.\n\n---\n\n## 📊 Анализ трендов 2025 и практические идеи\n\n### 1. 🤖 ИИ-агенты и автономные системы\n**Тренд:** ИИ превращается из пассивного инструмента в активного агента, который сам принимает решения, пишет код, ведёт переговоры и управляет процессами.\n\n**Идеи для внедрения:**\n- **«AI-двойник сотрудника»** — сервис, где ИИ учится на вашей переписке, стиле работы и календаре, чтобы отвечать на рутинные письма, планировать встречи и готовить отчёты.\n- **Платформа «Ролевые AI-ассистенты»** — готовые агенты под конкретные должности: AI-маркетолог (анализирует рынок и генерирует кампании), AI-HR (скринит резюме и проводит первичные интервью), AI-продажник (ведёт холодные звонки и квалифицирует лиды).\n\n### 2. 🧮 Квантовые вычисления для бизнеса\n**Тренд:** Квантовые компьютеры выходят из лабораторий — появляются облачные квантовые сервисы, доступные малому и среднему бизнесу.\n\n**Идеи:**\n- **«Квантовый калькулятор»** — SaaS-сервис, который решает сложные задачи оптимизации (логистика маршрутов, управление запасами, финансовое моделирование) через облачный доступ к квантовым процессорам.\n- **Образовательный хаб «Квант для всех»** — курсы + песочница для экспериментов, чтобы бизнес мог тестировать квантовые алгоритмы без покупки дорогого оборудования.\n\n### 3. 🌱 ESG 2.0 — устойчивое развитие как стандарт\n**Тренд:** Отчётность по экологии, социальной ответственности и управлению становится обязательной для всех компаний, а не только для крупных корпораций.\n\n**Идеи:**\n- **AI-платформа «GreenReport»** — автоматический сбор данных по углеродному следу, отходам, энергопотреблению и генерация отчётов под любые стандарты (ESRS, GRI, SASB).\n- **Маркетплейс «зелёных» поставщиков** — площадка с верификацией через блокчейн, где компании находят поставщиков с подтверждённым низким углеродным следом.\n\n### 4. 🧠 Нейроинтерфейсы и BCI (Brain-Computer Interface)\n**Тренд:** Устройства для чтения мозговой активности становятся доступнее — от гарнитур для фокуса до полноценного управления техникой силой мысли.\n\n**Идеи:**\n- **Приложение «FocusMind»** — нейрогарнитура + AI, которая определяет моменты пиковой концентрации и автоматически блокирует уведомления, соцсети, шум.\n- **Сервис «BrainSync» для команд** — синхронизация «состояния потока» участников совещания: AI подсказывает лучшее время для мозговых штурмов и креативных сессий на основе коллективной активности мозга.\n\n### 5. 🎨 Креативная экономика + AI\n**Тренд:** Художники, музыканты и писатели монетизируют свой стиль через AI — ИИ учится на их работах, а авторы получают роялти за каждое использование «цифрового ДНК».\n\n**Идеи:**\n- **Платформа «AI-соавтор»** — художник загружает 10-20 работ, ИИ обучается его стилю, и любой пользователь может генерировать новые изображения в этом стиле. Автор получает процент с каждой генерации.\n- **NFT 2.0 (Динамические токены)** — токены, которые меняют внешний вид в зависимости от реальных данных: погоды, курса акций, новостей или действий владельца.\n\n### 6. 🏢 Гибридная работа 2.0\n**Тренд:** Компании отказываются от «присутствия ради присутствия» и строят полностью асинхронные процессы с умными офисами.\n\n**Идеи:**\n- **«Умный офис» с AI-подбором коллег** — система бронирования мест, которая сама предлагает посадить рядом людей с пересекающимися задачами для спонтанных коллабораций.\n- **Платформа «AsyncHub»** — инструмент для полностью асинхронной работы: видео-статусы вместо созвонов, AI-конспекты всех встреч, автоматическая пересинхронизация задач при смене часовых поясов.\n\n### 7. 🧬 Биохакинг и персонализированная медицина\n**Тренд:** Люди активно инвестируют в продление жизни и улучшение тела — от генетических тестов до умных имплантов.\n\n**Идеи:**\n- **Подписка «BioFit»** — ежемесячный набор персонализированных добавок, трекеров сна/активности и планов питания на основе анализов крови и ДНК.\n- **Маркетплейс биохакеров** — площадка, где продаются проверенные устройства (нейрогарнитуры, фитнес-трекеры нового поколения, светотерапия) с рейтингами и отзывами.\n\n---\n\n## 💎 Итог\n\nВсе эти идеи уже сохранены в вашей заметке **«Идеи на основе трендов 2025»**. Вы можете в любой момент открыть её, дополнить или начать прорабатывать конкретную концепцию.\n\nКакой тренд вас интересует больше всего? Я могу:\n- Углубиться в конкретную идею и расписать бизнес-модель\n- Создать дорожную карту внедрения\n- Запустить",
+          "timestamp": "2026-05-25T12:50:01.361Z"
+        }
+      ],
+      "updated_at": "2026-05-25T12:50:01.361Z"
+    },
+    {
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "messages": [
+        {
+          "role": "user",
+          "content": "перемести задачу (заработать 1млрд) в список завершенных задач и создай новую задачу с названием(найти клиентов для продаж)",
+          "timestamp": "2026-05-25T12:54:59.963Z"
+        },
+        {
+          "role": "assistant",
+          "content": "[ACTION:MOVE_CARD title=\"заработать 1млрд\" column=\"Завершено\"]\n[ACTION:CREATE_CARD title=\"найти клиентов для продаж\" column=\"В работе\" priority=\"high\" description=\"Необходимо найти потенциальных клиентов для активных продаж\" assigned=\"Команда\"]\n\n✅ **Задача «Заработать 1 млрд»** перемещена в колонку **«Завершено»** — поздравляю с достижением амбициозной цели! 🚀\n\n📌 **Новая задача создана:** «Найти клиентов для продаж» — помещена в колонку **«В работе»** с высоким приоритетом. Желаю продуктивной работы команде! Если нужно уточнить описание или назначить ответственного — дай знать.",
+          "timestamp": "2026-05-25T12:55:02.796Z"
+        },
+        {
+          "role": "user",
+          "content": "Подведи итог этих сообщений чата в 3-5 пунктах. Выдели ключевые решения и задачи. Сообщения:\n\nTOTCHO: вфы\nfarxad250607: ывлад\nTOTCHO: в\nTOTCHO: фыв\nfarxad250607: вылавы\nTOTCHO: фыв\nfarxad250607: длавы\nTOTCHO: фыв\nfarxad250607: алыв\nfarxad250607: аывл\nTOTCHO: фыв\nTOTCHO: фыв\nfarxad250607: алыв\nfarxad250607: аыв\nTOTCHO: фыв\nfarxad250607: sk-ae68bdb5ba204d46b90e15e4f2815b40\nfarxad250607: Drag-and-drop перемещение файлов между папками прямо в интерфейсе\nfarxad250607:   Ты разрабатываешь \"Team Cloud Workspace\" — современную локальную рабочую среду для команды.   Сайт запущен на Next.js 16 App Router + Turbopack, Tailwind CSS, Geist font, TypeScript.   БД и файлы хранятся локально на Диске D. Авторизация через cookie сессии.    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   СТЕК   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   - Next.js 16 (App Router, Turbopack)   - TypeScript   - Tailwind CSS + Geist font   - Локальная БД (Диск D)   - Cookie sessions (авторизация)   - DeepSeek API (deepseek-chat) — AI ассистент, уже подключён как чат    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ДИЗАЙН-СИСТЕМА   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   - Тёмная тема по умолчанию: bg-[#08090a], text-zinc-50   - Светлая тема: class=\"light-theme\" на html   - Акцентный цвет: violet-400 / violet-600 / fuchsia-400 / fuchsia-600   - Градиенты: from-violet-400 via-fuchsia-400 to-pink-500   - Карточки: glass-panel, border border-white/10, rounded-2xl   - Фон: радиальные glow эффекты top-left и bottom-right   - Кнопки: px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600   - Иконки: lucide-react    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ТЕКУЩАЯ СТРУКТУРА САЙТА   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    ЛЕНДИНГ (/)   - Header: лого \"Team Cloud Workspace\" (cloud icon + violet), nav: Функции / Технологии / Исходный код, toggle темы,   кнопка \"Войти\" → /auth   - Hero: badge \"Полностью локальная работа и база данных на Диске D\", заголовок, subtitle, кнопки \"Войти в систему\" и   \"Изучить возможности\"   - Demo-превью: анимированные мультиплеерные курсоры (алексей_дизайнер, сара_разработчик), файловый менеджер с 3   файлами, прогресс-бар загрузки   - Sidebar в превью: Командный Хаб, Дашборд, Проводник файлов, Заметки и документы, Общие ссылки, Журнал активности   - Features (#features): 4 карточки — Курсоры участников, Быстрая загрузка файлов, Совместные заметки, Структурирование    папок   - Tech (#tech): Next.js 16, Локальная БД, Cookies, GitHub   - Footer: © 2026 Team Cloud Workspace    АВТОРИЗАЦИЯ (/auth)   - Cookie-based сессии    ДАШБОРД (внутри, после логина)   - Разделы: Дашборд, Проводник файлов, Заметки и документы, Общие ссылки, Журнал активности    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ЧТО УЖЕ РЕАЛИЗОВАНО   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ✅  Лендинг с анимациями   ✅  Переключатель тёмной/светлой темы   ✅  Авторизация через cookies   ✅  Файловый менеджер (drag-and-drop, сохранение на Диск D)   ✅  Структура папок (вложенность, избранное, корзина)   ✅  Совместные заметки и документы   ✅  Мультиплеерные курсоры в реальном времени   ✅  Журнал активности   ✅  DeepSeek AI чат (отвечает на вопросы)   ✅  Obsidian интеграция (сохранение заметок в vault на Диске D)    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ЧТО НУЖНО РЕАЛИЗОВАТЬ (план)   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    1. AI АГЕНТ (DeepSeek → из чата в агента с инструментами)      DeepSeek должен уметь вызывать tools через function calling:      - search_web(query) — поиск через DuckDuckGo Instant Answer API или duck-duck-scrape      - create_news_post(title, summary, source_url, tags) — добавить в раздел AI News      - save_to_obsidian(filename, content, folder) — запись .md файла в vault      - create_task(title, description, priority) — создать задачу в воркспейсе      - navigate(path) — команда фронтенду перейти на страницу (через SSE или router.push)       Агентный loop: вызываем DeepSeek → он возвращает tool_calls → выполняем tools →      результат обратно в DeepSeek → повторяем до финального ответа без tool_calls.    2. AI NEWS РАЗДЕЛ (/news или вкладка в дашборде)      - Страница со списком AI новостей      - Карточки: заголовок, summary, источник, теги, дата      - Новости добавляет агент автоматически по cron      - Сохраняется в локальную БД + Obsidian (папка AI-News/YYYY-MM-DD.md)    3. CRON ПЛАНИРОВЩИК (вкладка в дашборде)      - UI: название задачи, выбор расписания (пресеты + кастом cron string), промпт для агента      - Пресеты: каждый день в 9:00, каждый час, каждое утро, каждое воскресенье      - Backend: node-cron, хранение jobs в БД, активация/деактивация      - При срабатывании cron → создаётся sub-agent с заданным промптом → выполняет tools      - Лог выполнения каждого cron run виден в UI    4. ДОПОЛНИТЕЛЬНО (по желанию)      - DuckDuckGo Instant Answer виджет в поиске по сайту      - Telegram Bot уведомления (node-telegram-bot-api)      - Глобальный поиск Ctrl+K (локальные файлы + web search)      - Stats секция на лендинге      - Мобильное меню (hamburger) для header    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   DEEPSEEK_API_KEY=sk-...        (deepseek-chat модель, OpenAI-совместимый API)   OBSIDIAN_VAULT_PATH=D:/...     (путь до Obsidian vault)    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   ПРАВИЛА РАЗРАБОТКИ   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   - Весь UI текст на русском языке   - Придерживаться дизайн-системы: violet/fuchsia акценты, тёмный фон, glass-panel карточки   - Не трогать существующие компоненты без необходимости   - Хранить всё локально (Диск D), не использовать внешние облака   - Новые API роуты: /api/agent/run, /api/cron, /api/news, /api/search   - Пакеты для установки: node-cron, duck-duck-scrape (уже есть: openai-совместимый fetch)    ---   Этот промпт даёт Claude полный контекст: что есть, что нужно сделать, стек, дизайн и правила. Можешь вставить его в   начало нового чата и сразу продолжать с того места.\nfarxad250607: ии который у нас есть на сайте на базе deepseek v4-pro я хочу что бы был агентом который может в реальном времени во первых сохранять чаты определенного пользователя у себя что бы помнить о чем шла речь и еще хочу что бы на сайте был cron что бы давать задачи иишке как ии агенту который сможет интегрировать полностью с сайтом к примеру создай еще под Общие  ссылки раздел Новости где ии мы поставим сами Cron искать новости последнии связанные с ии и сохранять их туда в новости к примеру каждое 5 утра и поиск что бы он делал с помощью duckduck go search а еще если я попрошу создать его заметку или что то в этом роде что бы  я увидел как он двигает курсор создает заметку и начинается петать в реальном времени даже можно сделать ему виртуальный курсор когда он будет включаться что бы мы видели что он делает а еще что бы у него была возможность создавать субагентов своих для того что бы они занимались своими задачами\nTOTCHO: вфыв",
+          "timestamp": "2026-05-25T14:25:39.511Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Вот итог сообщений чата:\n\n---\n\n**Ключевые решения и задачи:**\n\n1. **✅ Завершена задача «Заработать 1 млрд»** — перемещена в колонку «Завершено».\n\n2. **📌 Создана новая задача «Найти клиентов для продаж»** — помещена в колонку «В работе» с высоким приоритетом.\n\n3. **🤖 Развитие AI-агента на базе DeepSeek** — принято решение превратить чат-ассистента в полноценного агента с инструментами:\n   - Сохранение истории чатов для каждого пользователя (персистентная память)\n   - Возможность поиска через DuckDuckGo\n   - Создание заметок и документов\n   - Управление задачами на канбан-доске\n   - Запуск субагентов для параллельной работы\n\n4. **📰 Создание раздела «AI Новости»** — планируется внедрить CRON-планировщик, который будет автоматически искать и сохранять последние новости об ИИ (например, каждое утро в 5:00) через DuckDuckGo.\n\n5. **🖱️ Виртуальный курсор AI** — предложено добавить визуализацию действий агента в реальном времени (движение курсора, печать текста), чтобы пользователь видел, что делает AI.\n\n---\n\n**Текущий статус:** Проект Team Cloud Workspace активно развивается — реализованы лендинг, авторизация, файловый менеджер, заметки, мультиплеерные курсоры и DeepSeek AI чат. В планах — расширение AI-функционала до полноценного агента с инструментами и CRON-задачами.",
+          "timestamp": "2026-05-25T14:25:45.208Z"
+        }
+      ],
+      "updated_at": "2026-05-25T14:25:45.208Z"
+    }
+  ]
+}
