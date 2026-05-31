@@ -212,6 +212,56 @@
       "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779660320241-a.bat",
       "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
       "is_public": false
+    },
+    {
+      "id": "e4e47caf-4470-46af-91bf-df0ad4ec6b55",
+      "created_at": "2026-05-27T18:05:27.924Z",
+      "updated_at": "2026-05-27T18:05:27.924Z",
+      "name": "123.txt",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": "a4528618-e8cc-46a1-997d-0044097a6673",
+      "size": 0,
+      "mime_type": "text/plain",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779905127886-123.txt",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2"
+    },
+    {
+      "id": "ad3b5ade-d9a8-4d3d-ba58-4cb8537a48e4",
+      "created_at": "2026-05-27T18:05:36.955Z",
+      "updated_at": "2026-05-27T18:05:39.168Z",
+      "name": "ChatGPT Image 27 мая 2026 г., 13_49_54.png",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": "a4528618-e8cc-46a1-997d-0044097a6673",
+      "size": 1846040,
+      "mime_type": "image/png",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779905136886-ChatGPT_Image_27_____2026__.__13_49_54.png",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "is_deleted": true
+    },
+    {
+      "id": "fe236492-0166-407c-8ca9-6df5c7e45063",
+      "created_at": "2026-05-27T18:11:44.612Z",
+      "updated_at": "2026-05-27T18:11:52.677Z",
+      "name": "desktop.ini",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null,
+      "size": 190,
+      "mime_type": "application/octet-stream",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779905504565-desktop.ini",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "is_deleted": true
+    },
+    {
+      "id": "be8c4293-9b0b-4f27-aeef-429572b5f1a9",
+      "created_at": "2026-05-27T18:16:52.586Z",
+      "updated_at": "2026-05-27T18:16:52.586Z",
+      "name": "AI Repair Hub — Ремонт техники нового поколения - Google Chrome 2026-05-27 20-28-15.mp4",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": "3039d042-0167-487b-9659-f53d873c945e",
+      "size": 19837010,
+      "mime_type": "video/mp4",
+      "storage_path": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc/1779905812314-AI_Repair_Hub___________________________________-_Google_Chrome_2026-05-27_20-28-15.mp4",
+      "created_by": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2"
     }
   ],
   "documents": [
@@ -344,6 +394,15 @@
       "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
       "folder_id": null,
       "is_deleted": true
+    },
+    {
+      "id": "d7ecbbb1-4abd-4c58-a75f-a42feafa008f",
+      "created_at": "2026-05-27T18:05:17.558Z",
+      "updated_at": "2026-05-27T18:05:17.558Z",
+      "title": "123",
+      "content": "# 123\n\nStart writing notes here...",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "folder_id": null
     }
   ],
   "comments": [
@@ -525,6 +584,72 @@
       "entity_type": "file",
       "entity_id": "0046c4d0-07b3-40ab-85fc-6ee229cc178a",
       "entity_name": "File Review"
+    },
+    {
+      "id": "c922b961-a671-4f85-a020-1473e1540bcb",
+      "created_at": "2026-05-27T18:05:27.948Z",
+      "updated_at": "2026-05-27T18:05:27.948Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "upload",
+      "entity_type": "file",
+      "entity_id": "e4e47caf-4470-46af-91bf-df0ad4ec6b55",
+      "entity_name": "123.txt"
+    },
+    {
+      "id": "bf0f878a-58f2-4609-98aa-004e67ba5146",
+      "created_at": "2026-05-27T18:05:37.007Z",
+      "updated_at": "2026-05-27T18:05:37.007Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "upload",
+      "entity_type": "file",
+      "entity_id": "ad3b5ade-d9a8-4d3d-ba58-4cb8537a48e4",
+      "entity_name": "ChatGPT Image 27 мая 2026 г., 13_49_54.png"
+    },
+    {
+      "id": "402b52d1-e9f4-4980-8451-b1ff3903534c",
+      "created_at": "2026-05-27T18:05:39.187Z",
+      "updated_at": "2026-05-27T18:05:39.187Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "delete",
+      "entity_type": "file",
+      "entity_id": "ad3b5ade-d9a8-4d3d-ba58-4cb8537a48e4",
+      "entity_name": "ChatGPT Image 27 мая 2026 г., 13_49_54.png"
+    },
+    {
+      "id": "2b056033-3f73-4b59-a368-c8269e6fc854",
+      "created_at": "2026-05-27T18:11:44.642Z",
+      "updated_at": "2026-05-27T18:11:44.642Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "upload",
+      "entity_type": "file",
+      "entity_id": "fe236492-0166-407c-8ca9-6df5c7e45063",
+      "entity_name": "desktop.ini"
+    },
+    {
+      "id": "904ea4b7-5f34-4590-a6c7-8cc4856f9f1e",
+      "created_at": "2026-05-27T18:11:52.698Z",
+      "updated_at": "2026-05-27T18:11:52.698Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "delete",
+      "entity_type": "file",
+      "entity_id": "fe236492-0166-407c-8ca9-6df5c7e45063",
+      "entity_name": "desktop.ini"
+    },
+    {
+      "id": "e782f64e-32e4-4fd4-9989-077f403f93ea",
+      "created_at": "2026-05-27T18:16:52.614Z",
+      "updated_at": "2026-05-27T18:16:52.614Z",
+      "workspace_id": "ae5c61c3-e9fc-4f26-b46d-fc3edf395bfc",
+      "user_id": "1f47120e-ff28-4bcb-a667-7f1afc89f7f2",
+      "action": "upload",
+      "entity_type": "file",
+      "entity_id": "be8c4293-9b0b-4f27-aeef-429572b5f1a9",
+      "entity_name": "AI Repair Hub — Ремонт техники нового поколения - Google Chrome 2026-05-27 20-28-15.mp4"
     }
   ],
   "messages": [
